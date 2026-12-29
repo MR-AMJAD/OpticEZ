@@ -55,5 +55,11 @@ jobs:
           python -m pip install build
           python tools/build_python.py --check
           python -m build --outdir pydist
+      - name: Ensure Chrome is present for the macOS browser test
+        if: runner.os == 'macOS'
+        run: |
+          if [ ! -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]; then
+            brew install --cask google-chrome
+          fi
       - name: Install both into new environments and launch the application
         run: python tests/install_check.py pydist

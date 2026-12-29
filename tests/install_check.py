@@ -238,6 +238,8 @@ def real_browser():
     e = {"PYTHONPATH": str(ROOT / "python"), "BROWSER": f'"{Path(py).as_posix()}" "{start.as_posix()}" %s'}
     t = time.time(); r = run([py, "-m", "opticez"], home, **e); took = time.time() - t
     import urllib.request
+    import re
+    expected_title = re.search(r"<title>([^<]+)</title>", PAGE.decode("utf-8")).group(1)
     title = ""; port = None
     try:
         for _ in range(100):
@@ -247,11 +249,12 @@ def real_browser():
                 port = f.read_text().split()[0]
                 tabs = json.load(urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{port}/json"))
                 title = next((x["title"] for x in tabs if x["url"] == (home / "OpticEZ.html").as_uri()), "")
-                if title and not title.startswith("file"):
+                # Chrome can expose the filename before it parses the document title.
+                if title == expected_title:
                     break
             except (OSError, IndexError, ValueError):
                 pass
-        check(where, "the page is open in the browser after the launcher has ended", r.returncode == 0 and "OpticEZ" in title and title != "OpticEZ.html", f"exit {r.returncode}, title {title!r}, {took:.1f} s")
+        check(where, "the page is open in the browser after the launcher has ended", r.returncode == 0 and title == expected_title and "OpticEZ" in title and title != "OpticEZ.html", f"exit {r.returncode}, title {title!r}, {took:.1f} s")
     finally:
         if port:
             c = object.__new__(chrome.Chrome)

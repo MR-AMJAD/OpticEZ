@@ -6,6 +6,9 @@ from pathlib import Path
 def find_browser():
     names = ["chrome", "google-chrome", "chromium", "msedge"]
     found = [os.environ.get("BROWSER_PATH")] + [shutil.which(n) for n in names]
+    for apps in (Path("/Applications"), Path.home() / "Applications"):
+        for name in ("Google Chrome", "Microsoft Edge", "Chromium"):
+            found.append(str(apps / (name + ".app") / "Contents" / "MacOS" / name))
     for base in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
         root = os.environ.get(base)
         if root:
