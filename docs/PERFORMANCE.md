@@ -1,6 +1,6 @@
 # OpticEZ 0.9.0: performance report
 
-Measured on 28 December 2026 on **one** Windows 11 PC with an NVIDIA GeForce RTX 4060 Ti, on the final page
+Measured on 28 December 2026 on **one** Windows 11 PC with an NVIDIA GeForce RTX 4060 Ti, before the Level 8 and 12 label adjustments
 (`OpticEZ_0.9.0.html`, SHA-256 `cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11`). These numbers describe this machine only. Phones, tablets,
 integrated graphics, other operating systems, Firefox and Safari were **not measured**.
 

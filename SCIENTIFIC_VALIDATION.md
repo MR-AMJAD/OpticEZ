@@ -99,7 +99,7 @@ Worst residuals of the roots behind the bench tolerances (0.9.0; the same in eve
 ## 2. Results of the 0.9.0 runs
 
 Complete suite, `python tests/run_tests.py`, on one Windows 11 PC (NVIDIA GeForce RTX 4060 Ti, Python 3.12.9), on
-the page of this release (SHA-256 `cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11`). Every complete run made on it is listed:
+the build before the Level 8 and 12 label adjustments (SHA-256 `cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11`). Every complete run made on it is listed:
 
 | Browser and mode | Passed | Failed | Not applicable | Groups | Time | Log |
 |---|---|---|---|---|---|---|

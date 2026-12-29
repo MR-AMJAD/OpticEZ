@@ -1278,6 +1278,12 @@ def main():
         extra += [getattr(mod, n) for n in sorted((n for n in dir(mod) if re.fullmatch(r"test\d+", n)), key=lambda n: int(n[4:]))]
     groups = [test1, test2, test3, test4, test5, test6, test7, test8, test9, test10, test11, test12, test13, test14] + extra
     wanted = [int(a) for a in sys.argv[1:]] or list(range(1, len(groups) + 1))
+    if os.environ.get("OPTICEZ_TEST_BATCH"):
+        batch, count = map(int, os.environ["OPTICEZ_TEST_BATCH"].split("/"))
+        if not 1 <= batch <= count <= len(groups) or len(sys.argv) != 1:
+            raise ValueError("Invalid test batch or group arguments")
+        wanted = wanted[batch-1::count]
+        print("Groups in this batch:", wanted)
     partial = len(set(wanted)) < len(groups)
     t = time.time()
     # Before anything else, and without changing a file: is the page on disk the one the sources give?

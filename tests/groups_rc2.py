@@ -251,7 +251,10 @@ def test33(c):
     # Reduced motion.
     c.run("AT.app.begin(5,'bench',501);0"); shots = []
     for v in ("reduce", "no-preference"):
-        c.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": v}]); time.sleep(0.2)
+        c.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": v}])
+        # Wait for the media change to reach the compositor, including slow software WebGL.
+        c.run("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+        check("the browser applied motion preference " + v, c.run("matchMedia('(prefers-reduced-motion: " + v + ")').matches"))
         h = []
         for _ in range(5):
             h.append(c.run("G.pic('iris0').h")); time.sleep(0.13)

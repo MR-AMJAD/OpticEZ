@@ -56,6 +56,9 @@ class Chrome:
         args = [find_browser(), "--headless=new", "--remote-debugging-port=0", f"--user-data-dir={self.dir}",
                 "--no-first-run", "--disable-extensions", "--hide-scrollbars", f"--window-size={width},{height}", "about:blank"]
         args[5:5] = ["--enable-gpu", "--ignore-gpu-blocklist"] if gpu else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+        if not gpu and os.environ.get("GITHUB_ACTIONS") == "true" and os.name == "posix":
+            # Keep 2D canvas work off SwiftShader's heavily loaded software 3D queue.
+            args[5:5] = ["--disable-accelerated-2d-canvas", "--disable-gpu-compositing"]
         # OPTICEZ_WEBGL=0 runs the browser with WebGL turned off, to check the page without 3D.
         if os.environ.get("OPTICEZ_WEBGL") == "0":
             args[5:5] = ["--disable-webgl", "--disable-3d-apis"]

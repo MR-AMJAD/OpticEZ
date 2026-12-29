@@ -10,7 +10,7 @@
  "output": {
   "file": "dist/AlignmentTrainer.html",
   "bytes": 1406218,
-  "sha256": "cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11"
+  "sha256": "57725ab0988dfec4d45f5566c10364f94bf05ad0d816a2c31aa3f87cbba85804"
  },
  "build": "python tools/build.py (Python standard library only); verify with python tools/verify_build.py",
  "dependencies": {
@@ -121,7 +121,7 @@
   },
   {
    "file": "src/ui/app.js",
-   "sha256": "fe235c4c47df50b9cb8581b7282255c3ef167efe5b11fa6c2d5f341890764960"
+   "sha256": "a41db69abe1f831018b8052cd7d765254debbd50f52e72539cfbf7f16ae5242d"
   },
   {
    "file": "src/ui/layout.js",
