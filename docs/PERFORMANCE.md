@@ -1,8 +1,6 @@
-# OpticEZ 0.9.0: performance report
+# OpticEZ 0.9.0 performance report
 
-Measured on 28 December 2026 on **one** Windows 11 PC with an NVIDIA GeForce RTX 4060 Ti, before the Level 8 and 12 label adjustments
-(`OpticEZ_0.9.0.html`, SHA-256 `cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11`). These numbers describe this machine only. Phones, tablets,
-integrated graphics, other operating systems, Firefox and Safari were **not measured**.
+These measurements cover the updated Level 8 and 12 labels on one Windows 11 PC with an NVIDIA GeForce RTX 4060 Ti. Results apply only to this machine. The HTML SHA-256 is `da922d096d44c332f41c83f41c67aff95d8a2911de0a7fcbf2c6ddd836f12c80`.
 
 ## Method
 
@@ -40,158 +38,153 @@ browser, the renderer, the window and the date. The tool's first lines define ev
   not the browser's whole memory.
 * **What first input does not say.** It is the time of the first key press that was accepted. It does not show that
   every earlier press would have been refused; that was not measured.
-* **The load on the machine was not controlled.** Other programs ran on the PC, among them calculations of another
-  project. Start-up times depend on it strongly; compare only figures measured in the same session.
+* **The load on the machine was not controlled.** Other applications could use the same resources. Start-up times depend on it strongly; compare only figures measured in the same session.
 * The three kinds of result (graphics card, software WebGL, WebGL off) describe different ways of drawing and are kept
   apart. None of them stands for another.
 
+
+
 ## What the numbers say
 
-* **Graphics card (Chrome and Edge):** frames at the display's 60 Hz while the camera turns (median interval 16.7 ms,
-  about 99% of frames within 17 ms, none above 20 ms). A full instrument redraw takes 1 to 2 ms at the median. A requested
-  experiment loads in 0.3 to 0.8 s (Level 1, already open: about 0.03 s).
-* **Start-up on the graphics card:** the knobs are visible 0.7 to 0.9 s after navigation starts, and the first accepted
-  key press is at 1.3 to 1.9 s (medians of the rows). The move then shows within about 0.1 s. In these runs the first
-  acceptance came close to the moment the first 3D picture was handed to WebGL.
-* **Software WebGL (the processor draws the 3D):** a frame every 0.4 to 0.7 s at High and Medium and about 0.12 s at Low,
-  at 1920 × 1080. The instruments, which are drawn in 2D, redraw in 2 to 4 ms at the median. **Use Low quality or the
-  top view on a computer without a graphics card.**
-* **WebGL off:** controls visible at 0.3 to 0.4 s, first accepted key at 0.4 to 0.5 s, its effect visible about 0.2 to 0.3 s
-  after that. The quality setting has no effect here.
-* **Backlash:** in 18 of the 96 runs the first key turn only took up the mount's backlash and moved no beam, as a real
-  mount does; *first beam change* is missing for those runs.
-* **0.9.0 against rc.6.1:** the page differs in texts and in the address of the project on GitHub, not in anything that
-  calculates or draws. The PC was less busy than for earlier reports, so shorter times here are no improvement of the page.
+* **Chrome with the graphics card** reached a median first response of 2.90 s at default start-up in the Level 7 High runs. The Level 7 median frame interval was 16.7 ms. The measurement tool recorded one browser stall and restarted that sample.
 
-All 96 runs were completed at the first attempt; no browser had to be started again.
+* **Edge with the graphics card** reached a median first response of 3.10 s at default start-up in the Level 7 High runs. The Level 7 median frame interval was 16.7 ms. The measurement tool recorded no browser stalls.
+
+* **Chrome with software WebGL** reached a median first response of 2.05 s at default start-up in the Level 7 High runs. The Level 7 median frame interval was 583.4 ms. The measurement tool recorded no browser stalls.
+
+* **Chrome without WebGL** reached a median first response of 0.55 s at default start-up in the Level 7 High runs. The measurement tool recorded no browser stalls.
+
+Each table reports completed samples. The corresponding JSON includes the stall records. These results do not predict performance on other computers or phones.
 
 ## Chrome, graphics card
 
-Chrome/159.0.8154.108, renderer `ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `cbc69819fde3d06f…`, measured 2026-12-29 03:52:34 UTC. Browser stalls: none.
+Chrome/159.0.8154.108, renderer `ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `da922d096d44c332…`, measured 2026-12-29 17:42:16 UTC. Browser stalls: 1.
 
 Start-up (default experiment, Level 1, at the row's quality), median / 95th percentile in ms from navigation start:
 
 | Row | DOMContentLoaded end | App initialised | Models ready | Controls present | Controls visible | First input | First response | Render submitted | Render completed (fence) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 770 / 1718 | 772 / 810 | 772 / 810 | 772 / 810 | 772 / 812 | 1718 / 1722 | 1735 / 1811 | 1715 / 1719 | 1722 / 1831 |
-| L7 medium | 1633 / 1752 | 744 / 810 | 744 / 810 | 744 / 810 | 746 / 812 | 1637 / 1752 | 1729 / 1768 | 1634 / 1749 | 1747 / 1864 |
-| L7 low | 1272 / 1335 | 770 / 792 | 770 / 792 | 770 / 792 | 770 / 794 | 1305 / 1335 | 1318 / 1349 | 1301 / 1332 | 1363 / 1422 |
-| L1 high | 991 / 1735 | 810 / 995 | 810 / 995 | 810 / 995 | 812 / 995 | 1736 / 2026 | 1807 / 2121 | 1732 / 2022 | 1850 / 2026 |
-| L8 high | 1686 / 1705 | 779 / 826 | 779 / 826 | 779 / 826 | 781 / 826 | 1705 / 1724 | 1721 / 1741 | 1702 / 1720 | 1801 / 1817 |
-| L11 high | 821 / 1705 | 794 / 824 | 794 / 824 | 794 / 824 | 796 / 825 | 1705 / 1725 | 1759 / 1815 | 1702 / 1722 | 1725 / 1827 |
-| L12 high | 1679 / 1702 | 775 / 806 | 775 / 806 | 775 / 806 | 777 / 808 | 1679 / 1702 | 1716 / 1760 | 1676 / 1699 | 1771 / 1811 |
-| L13 high | 818 / 1650 | 747 / 821 | 747 / 821 | 747 / 821 | 749 / 821 | 1650 / 1733 | 1666 / 1823 | 1647 / 1729 | 1733 / 1772 |
+| L7 high | 2872 / 2914 | 1249 / 1253 | 1249 / 1253 | 1249 / 1253 | 1253 / 1257 | 2872 / 2914 | 2902 / 2940 | 2866 / 2909 | 3066 / 3117 |
+| L7 medium | 2895 / 2904 | 1220 / 1224 | 1220 / 1224 | 1220 / 1224 | 1224 / 1229 | 2895 / 2904 | 2920 / 2930 | 2889 / 2897 | 3012 / 3099 |
+| L7 low | 2122 / 2136 | 1131 / 1158 | 1131 / 1158 | 1131 / 1158 | 1134 / 1164 | 2123 / 2136 | 2150 / 2163 | 2114 / 2130 | 2253 / 2327 |
+| L1 high | 2950 / 3031 | 1240 / 1266 | 1240 / 1266 | 1240 / 1267 | 1244 / 1271 | 2905 / 2950 | 2930 / 2976 | 2900 / 2944 | 3033 / 3116 |
+| L8 high | 2946 / 3000 | 1230 / 1282 | 1230 / 1283 | 1230 / 1283 | 1235 / 1286 | 2946 / 2999 | 2974 / 3028 | 2941 / 2993 | 3154 / 3201 |
+| L11 high | 2933 / 3086 | 1307 / 1411 | 1307 / 1411 | 1307 / 1411 | 1311 / 1417 | 2933 / 3086 | 2961 / 3117 | 2927 / 3080 | 3135 / 3281 |
+| L12 high | 2900 / 2941 | 1253 / 1270 | 1253 / 1270 | 1253 / 1270 | 1257 / 1275 | 2900 / 2941 | 2927 / 2968 | 2893 / 2936 | 3092 / 3126 |
+| L13 high | 2962 / 3040 | 1328 / 1330 | 1328 / 1330 | 1328 / 1330 | 1330 / 1334 | 2962 / 3040 | 3068 / 3114 | 2957 / 3035 | 3159 / 3161 |
 
 After start-up, median / 95th percentile:
 
 | Row | Requested experiment load (ms) | Quality rebuild (ms) | Warm reload (ms) | Instrument redraw (ms) | Script per 3D frame (ms) | GPU per frame (ms) | Frame interval median / p95 / max (ms) | Frames ≤17 / 17–20 / 20–34 / >34 ms | JS heap (MB) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 435 / 457 | 158 / 162 | 224 / 249 | 1.1 / 1.7 | 1.4 / 2.3 | 3.3 / 6.2 | 16.7 / 16.8 / 17.4 | 99.5% / 0.5% / 0.0% / 0.0% | 57.5 |
-| L7 medium | 375 / 428 | 122 / 132 | 182 / 185 | 1.1 / 1.7 | 1.2 / 2.1 | 2.6 / 6.1 | 16.7 / 16.8 / 17.5 | 99.1% / 0.9% / 0.0% / 0.0% | 45.2 |
-| L7 low | 331 / 347 | 89.9 / 93.4 | 176 / 192 | 1.1 / 1.9 | 1.0 / 1.9 | 3.0 / 6.4 | 16.7 / 16.8 / 17.4 | 99.2% / 0.8% / 0.0% / 0.0% | 33.5 |
-| L1 high | 19.2 / 35.1 | 209 / 244 | 252 / 276 | 1.0 / 1.9 | 1.4 / 2.4 | 4.1 / 6.7 | 16.7 / 16.9 / 17.9 | 99.4% / 0.6% / 0.0% / 0.0% | 87.5 |
-| L8 high | 697 / 724 | 204 / 214 | 232 / 252 | 1.9 / 3.2 | 1.6 / 2.7 | 4.2 / 6.3 | 16.7 / 16.8 / 17.3 | 99.6% / 0.4% / 0.0% / 0.0% | 68.9 |
-| L11 high | 764 / 774 | 174 / 195 | 237 / 238 | 1.5 / 2.6 | 1.5 / 2.5 | 4.7 / 8.7 | 16.7 / 16.8 / 17.8 | 99.4% / 0.6% / 0.0% / 0.0% | 54.2 |
-| L12 high | 558 / 577 | 196 / 196 | 220 / 258 | 0.9 / 1.4 | 1.6 / 2.6 | 3.8 / 14.9 | 16.7 / 16.8 / 17.4 | 99.4% / 0.6% / 0.0% / 0.0% | 125 |
-| L13 high | 797 / 807 | 220 / 225 | 226 / 240 | 1.3 / 2.2 | 1.8 / 3.0 | 4.2 / 6.1 | 16.7 / 16.8 / 17.4 | 99.0% / 1.0% / 0.0% / 0.0% | 141 |
+| L7 high | 758 / 788 | 324 / 325 | 376 / 388 | 1.9 / 3.1 | 2.1 / 4.5 | 2.6 / 6.2 | 16.7 / 16.8 / 33.5 | 99.0% / 1.0% / 0.1% / 0.0% | 54.2 |
+| L7 medium | 711 / 727 | 235 / 242 | 313 / 392 | 2.0 / 3.9 | 2.3 / 4.5 | 2.6 / 6.6 | 16.7 / 16.8 / 17.8 | 98.9% / 1.1% / 0.0% / 0.0% | 45.2 |
+| L7 low | 588 / 590 | 189 / 196 | 254 / 285 | 2.1 / 4.5 | 1.9 / 3.4 | 1.8 / 5.8 | 16.7 / 16.8 / 17.8 | 99.0% / 1.0% / 0.0% / 0.0% | 33.5 |
+| L1 high | 55.6 / 147 | 318 / 348 | 367 / 412 | 2.0 / 3.6 | 2.1 / 3.8 | 3.8 / 11.5 | 16.7 / 16.9 / 17.7 | 99.3% / 0.7% / 0.0% / 0.0% | 51.0 |
+| L8 high | 1300 / 1314 | 416 / 429 | 380 / 382 | 3.5 / 5.3 | 2.5 / 4.6 | 3.6 / 6.8 | 16.7 / 16.8 / 18.1 | 99.0% / 1.0% / 0.0% / 0.0% | 64.8 |
+| L11 high | 1413 / 1467 | 374 / 411 | 380 / 410 | 2.6 / 4.9 | 2.6 / 5.2 | 3.6 / 17.9 | 16.7 / 16.9 / 83.4 | 98.3% / 1.1% / 0.3% / 0.3% | 54.2 |
+| L12 high | 1010 / 1054 | 405 / 422 | 381 / 395 | 1.4 / 2.8 | 2.7 / 5.1 | 2.7 / 17.8 | 16.7 / 16.9 / 33.4 | 98.7% / 1.1% / 0.2% / 0.0% | 57.5 |
+| L13 high | 1456 / 1462 | 485 / 502 | 420 / 438 | 2.3 / 3.9 | 3.0 / 6.1 | 3.1 / 17.0 | 16.7 / 16.9 / 33.3 | 99.0% / 1.0% / 0.1% / 0.0% | 73.1 |
 
-Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 7 of 24.
+Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 6 of 24.
 
 ## Edge, graphics card
 
-Edg/159.0.4402.72, renderer `ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `cbc69819fde3d06f…`, measured 2026-12-29 03:58:25 UTC. Browser stalls: none.
+Edg/159.0.4402.72, renderer `ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `da922d096d44c332…`, measured 2026-12-29 17:51:05 UTC. Browser stalls: none.
 
 Start-up (default experiment, Level 1, at the row's quality), median / 95th percentile in ms from navigation start:
 
 | Row | DOMContentLoaded end | App initialised | Models ready | Controls present | Controls visible | First input | First response | Render submitted | Render completed (fence) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 925 / 1808 | 905 / 927 | 905 / 927 | 905 / 927 | 905 / 927 | 1821 / 1846 | 1847 / 1882 | 1816 / 1842 | 1821 / 1846 |
-| L7 medium | 826 / 914 | 828 / 916 | 828 / 916 | 828 / 916 | 828 / 916 | 1722 / 1851 | 1756 / 1870 | 1718 / 1845 | 1722 / 1850 |
-| L7 low | 821 / 836 | 823 / 838 | 823 / 838 | 823 / 838 | 823 / 838 | 1364 / 1368 | 1380 / 1387 | 1359 / 1364 | 1363 / 1367 |
-| L1 high | 941 / 1152 | 944 / 1155 | 944 / 1155 | 944 / 1155 | 944 / 1155 | 1850 / 2060 | 1871 / 2092 | 1846 / 2053 | 1850 / 2060 |
-| L8 high | 944 / 953 | 946 / 955 | 946 / 955 | 946 / 955 | 946 / 955 | 1842 / 1857 | 1892 / 1915 | 1837 / 1853 | 1841 / 1942 |
-| L11 high | 941 / 1817 | 937 / 943 | 937 / 943 | 937 / 943 | 937 / 943 | 1832 / 1847 | 1865 / 1869 | 1828 / 1841 | 1832 / 1847 |
-| L12 high | 946 / 1771 | 888 / 948 | 888 / 948 | 888 / 948 | 888 / 948 | 1795 / 1825 | 1815 / 1848 | 1790 / 1820 | 1794 / 1824 |
-| L13 high | 898 / 1733 | 895 / 901 | 895 / 901 | 895 / 901 | 896 / 901 | 1810 / 1813 | 1835 / 1843 | 1806 / 1808 | 1810 / 1812 |
+| L7 high | 1436 / 1480 | 1440 / 1484 | 1440 / 1484 | 1440 / 1484 | 1440 / 1484 | 3059 / 3090 | 3096 / 3146 | 3047 / 3078 | 3059 / 3090 |
+| L7 medium | 1377 / 2957 | 1338 / 1381 | 1338 / 1381 | 1338 / 1381 | 1342 / 1382 | 2964 / 2979 | 3002 / 3032 | 2951 / 2965 | 2964 / 2979 |
+| L7 low | 1326 / 1383 | 1331 / 1387 | 1331 / 1387 | 1331 / 1387 | 1331 / 1387 | 2296 / 2335 | 2348 / 2361 | 2285 / 2323 | 2296 / 2334 |
+| L1 high | 1465 / 3192 | 1469 / 1509 | 1469 / 1509 | 1469 / 1509 | 1470 / 1512 | 3037 / 3197 | 3099 / 3232 | 3029 / 3186 | 3037 / 3194 |
+| L8 high | 1459 / 3218 | 1463 / 1556 | 1463 / 1556 | 1463 / 1556 | 1463 / 1559 | 3033 / 3224 | 3073 / 3267 | 3020 / 3212 | 3033 / 3224 |
+| L11 high | 3012 / 3061 | 1410 / 1462 | 1410 / 1462 | 1410 / 1462 | 1414 / 1462 | 3065 / 3079 | 3117 / 3123 | 3054 / 3067 | 3063 / 3078 |
+| L12 high | 1337 / 1364 | 1341 / 1369 | 1342 / 1369 | 1342 / 1369 | 1342 / 1369 | 2980 / 2989 | 3029 / 3031 | 2967 / 2978 | 2979 / 2990 |
+| L13 high | 886 / 1366 | 888 / 1370 | 888 / 1370 | 888 / 1370 | 888 / 1370 | 1816 / 2994 | 1855 / 3029 | 1811 / 2981 | 1816 / 2994 |
 
 After start-up, median / 95th percentile:
 
 | Row | Requested experiment load (ms) | Quality rebuild (ms) | Warm reload (ms) | Instrument redraw (ms) | Script per 3D frame (ms) | GPU per frame (ms) | Frame interval median / p95 / max (ms) | Frames ≤17 / 17–20 / 20–34 / >34 ms | JS heap (MB) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 452 / 454 | 171 / 179 | 215 / 226 | 1.1 / 1.8 | 1.3 / 2.2 | 3.2 / 16.2 | 16.7 / 16.8 / 17.7 | 99.4% / 0.6% / 0.0% / 0.0% | 51.0 |
-| L7 medium | 400 / 426 | 107 / 134 | 200 / 201 | 1.1 / 1.7 | 1.2 / 2.2 | 3.0 / 6.3 | 16.7 / 16.8 / 17.5 | 99.8% / 0.2% / 0.0% / 0.0% | 42.6 |
-| L7 low | 338 / 358 | 87.5 / 90.0 | 151 / 155 | 1.2 / 1.9 | 1.0 / 1.7 | 2.0 / 6.2 | 16.7 / 16.8 / 17.7 | 99.2% / 0.8% / 0.0% / 0.0% | 31.6 |
-| L1 high | 31.9 / 35.7 | 229 / 234 | 231 / 260 | 1.1 / 1.8 | 1.3 / 2.2 | 3.1 / 16.4 | 16.7 / 16.8 / 17.6 | 99.5% / 0.5% / 0.0% / 0.0% | 48.1 |
-| L8 high | 718 / 722 | 209 / 222 | 238 / 251 | 2.0 / 3.1 | 1.5 / 2.6 | 3.7 / 17.1 | 16.7 / 16.8 / 17.5 | 98.9% / 1.1% / 0.0% / 0.0% | 73.1 |
-| L11 high | 766 / 775 | 206 / 210 | 214 / 217 | 1.4 / 2.3 | 1.4 / 2.5 | 2.8 / 16.0 | 16.7 / 16.8 / 17.7 | 99.2% / 0.8% / 0.0% / 0.0% | 54.2 |
-| L12 high | 577 / 585 | 190 / 194 | 217 / 227 | 0.8 / 1.3 | 1.5 / 2.8 | 3.7 / 7.3 | 16.7 / 16.8 / 17.7 | 99.1% / 0.9% / 0.0% / 0.0% | 125 |
-| L13 high | 800 / 812 | 235 / 285 | 218 / 226 | 1.3 / 2.0 | 1.7 / 2.9 | 3.1 / 5.9 | 16.7 / 16.8 / 17.5 | 98.9% / 1.1% / 0.0% / 0.0% | 77.6 |
+| L7 high | 759 / 762 | 298 / 298 | 381 / 412 | 1.9 / 3.5 | 2.2 / 3.8 | 3.0 / 16.7 | 16.7 / 16.8 / 33.5 | 99.0% / 0.8% / 0.1% / 0.0% | 51.0 |
+| L7 medium | 684 / 700 | 210 / 223 | 304 / 321 | 1.8 / 3.3 | 2.1 / 3.9 | 1.9 / 15.0 | 16.7 / 16.8 / 17.4 | 98.9% / 1.1% / 0.0% / 0.0% | 48.1 |
+| L7 low | 594 / 610 | 164 / 173 | 265 / 274 | 1.9 / 3.3 | 1.7 / 3.4 | 0.9 / 16.3 | 16.7 / 16.8 / 50.0 | 98.3% / 1.2% / 0.4% / 0.1% | 35.6 |
+| L1 high | 47.2 / 73.7 | 315 / 360 | 396 / 398 | 2.0 / 2.7 | 2.1 / 3.0 | 4.1 / 16.8 | 16.7 / 16.8 / 17.7 | 99.0% / 1.0% / 0.0% / 0.0% | 54.2 |
+| L8 high | 1275 / 1285 | 414 / 416 | 383 / 403 | 3.5 / 6.0 | 2.6 / 5.5 | 3.6 / 6.8 | 16.7 / 16.8 / 17.7 | 99.2% / 0.8% / 0.0% / 0.0% | 68.9 |
+| L11 high | 1376 / 1403 | 358 / 359 | 377 / 378 | 2.5 / 3.8 | 2.6 / 5.3 | 2.5 / 17.5 | 16.7 / 16.8 / 18.0 | 98.5% / 1.5% / 0.0% / 0.0% | 61.0 |
+| L12 high | 991 / 1017 | 337 / 347 | 389 / 390 | 1.3 / 2.1 | 2.3 / 3.9 | 2.7 / 17.3 | 16.7 / 16.8 / 33.4 | 98.9% / 1.0% / 0.1% / 0.0% | 64.8 |
+| L13 high | 800 / 1369 | 240 / 404 | 399 / 418 | 2.1 / 3.5 | 2.6 / 4.3 | 3.7 / 6.5 | 16.7 / 16.8 / 17.4 | 98.5% / 1.5% / 0.0% / 0.0% | 141 |
 
-Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 5 of 24.
+Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 0 of 24.
 
 ## Chrome, software WebGL (SwiftShader)
 
-Chrome/159.0.8154.108, renderer `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `cbc69819fde3d06f…`, measured 2026-12-29 04:12:57 UTC. Browser stalls: none.
+Chrome/159.0.8154.108, renderer `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `da922d096d44c332…`, measured 2026-12-29 18:06:35 UTC. Browser stalls: none.
 
 Start-up (default experiment, Level 1, at the row's quality), median / 95th percentile in ms from navigation start:
 
 | Row | DOMContentLoaded end | App initialised | Models ready | Controls present | Controls visible | First input | First response | Render submitted | Render completed (fence) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 1071 / 1130 | 1076 / 1134 | 1076 / 1134 | 1076 / 1134 | 1076 / 1134 | 2012 / 2072 | 2363 / 2435 | 1983 / 2022 | 4861 / 4870 |
-| L7 medium | 1051 / 1055 | 1056 / 1060 | 1056 / 1060 | 1056 / 1060 | 1056 / 1060 | 2045 / 2080 | 2386 / 2425 | 2005 / 2042 | 4443 / 4490 |
-| L7 low | 578 / 1031 | 581 / 1036 | 581 / 1036 | 581 / 1036 | 581 / 1036 | 1102 / 1759 | 1157 / 2078 | 1097 / 1672 | 1988 / 2630 |
-| L1 high | 762 / 764 | 764 / 769 | 764 / 769 | 764 / 769 | 764 / 769 | 1513 / 1516 | 1550 / 1556 | 1510 / 1512 | 4437 / 4457 |
-| L8 high | 1593 / 1594 | 780 / 806 | 780 / 806 | 781 / 806 | 782 / 808 | 1593 / 1594 | 1626 / 1632 | 1590 / 1591 | 4068 / 4584 |
-| L11 high | 803 / 813 | 807 / 815 | 807 / 816 | 807 / 816 | 807 / 816 | 1535 / 1541 | 1569 / 1582 | 1532 / 1537 | 4544 / 4584 |
-| L12 high | 756 / 1566 | 758 / 799 | 758 / 799 | 758 / 799 | 758 / 801 | 1501 / 1566 | 1538 / 1603 | 1496 / 1560 | 4387 / 4438 |
-| L13 high | 804 / 1535 | 802 / 808 | 802 / 808 | 802 / 808 | 802 / 808 | 1535 / 1549 | 1573 / 1581 | 1530 / 1544 | 4538 / 4569 |
+| L7 high | 1984 / 2002 | 1061 / 1066 | 1061 / 1066 | 1061 / 1066 | 1065 / 1070 | 1985 / 2003 | 2048 / 2079 | 1979 / 1998 | 3852 / 3885 |
+| L7 medium | 1045 / 1900 | 976 / 1050 | 976 / 1050 | 976 / 1050 | 976 / 1050 | 1901 / 2052 | 1946 / 2382 | 1895 / 2000 | 4452 / 4595 |
+| L7 low | 1032 / 1610 | 982 / 1036 | 982 / 1036 | 982 / 1036 | 983 / 1037 | 1614 / 1804 | 1698 / 2707 | 1607 / 1734 | 2710 / 2759 |
+| L1 high | 1996 / 2055 | 1055 / 1080 | 1055 / 1080 | 1055 / 1080 | 1063 / 1080 | 1997 / 2055 | 2119 / 2290 | 1991 / 2050 | 4563 / 4565 |
+| L8 high | 1126 / 2061 | 1071 / 1130 | 1071 / 1130 | 1071 / 1130 | 1075 / 1130 | 2061 / 2078 | 2112 / 2402 | 2027 / 2052 | 4564 / 4836 |
+| L11 high | 696 / 1442 | 693 / 699 | 693 / 699 | 693 / 699 | 695 / 699 | 1423 / 1442 | 1459 / 1477 | 1420 / 1439 | 4339 / 4342 |
+| L12 high | 1424 / 2061 | 699 / 1094 | 699 / 1094 | 699 / 1094 | 701 / 1101 | 1424 / 2062 | 1504 / 2127 | 1420 / 2052 | 4430 / 4464 |
+| L13 high | 1974 / 2168 | 1101 / 1133 | 1101 / 1133 | 1101 / 1133 | 1105 / 1137 | 1974 / 2168 | 2234 / 2235 | 1968 / 2161 | 4490 / 4620 |
 
 After start-up, median / 95th percentile:
 
 | Row | Requested experiment load (ms) | Quality rebuild (ms) | Warm reload (ms) | Instrument redraw (ms) | Script per 3D frame (ms) | GPU per frame (ms) | Frame interval median / p95 / max (ms) | Frames ≤17 / 17–20 / 20–34 / >34 ms | JS heap (MB) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 2768 / 2883 | 1887 / 2244 | 3101 / 3156 | 2.3 / 16.9 | 6.4 / 28.7 | 565 / 667 | 583.2 / 1216.6 / 1266.6 | 2.2% / 0.0% / 17.8% / 80.0% | 45.2 |
-| L7 medium | 2504 / 3043 | 2246 / 2263 | 1796 / 2328 | 4.2 / 224 | 4.6 / 207 | 378 / 470 | 433.3 / 833.4 / 1033.2 | 11.5% / 0.0% / 3.3% / 85.2% | 37.8 |
-| L7 low | 554 / 1589 | 491 / 491 | 1623 / 2537 | 2.3 / 108 | 1.8 / 68.8 | 85.3 / 112 | 116.7 / 150.1 / 183.4 | 0.0% / 0.0% / 2.1% / 97.9% | 29.8 |
-| L1 high | 1321 / 1387 | 1317 / 1326 | 2084 / 2267 | 2.0 / 2.7 | 2.2 / 2.9 | 576 / 654 | 600.0 / 1299.9 / 1533.4 | 2.3% / 0.0% / 29.5% / 68.2% | 45.2 |
-| L8 high | 1804 / 1904 | 2461 / 2562 | 2438 / 2998 | 3.6 / 4.3 | 2.6 / 3.1 | 593 / 650 | 633.3 / 700.0 / 716.7 | 0.0% / 0.0% / 11.1% / 88.9% | 57.5 |
-| L11 high | 2581 / 2674 | 2034 / 2056 | 2149 / 2162 | 2.8 / 5.4 | 2.1 / 3.2 | 627 / 658 | 666.6 / 1316.6 / 1333.4 | 2.5% / 0.0% / 20.0% / 77.5% | 51.0 |
-| L12 high | 2197 / 2248 | 1757 / 1779 | 2141 / 2361 | 1.5 / 2.0 | 2.8 / 3.3 | 533 / 560 | 566.6 / 1133.2 / 1166.5 | 4.4% / 0.0% / 24.4% / 71.1% | 54.2 |
-| L13 high | 3544 / 3580 | 2950 / 2960 | 2663 / 3400 | 2.3 / 3.3 | 3.0 / 3.7 | 696 / 721 | 733.2 / 1450.0 / 1466.6 | 5.1% / 0.0% / 33.3% / 61.5% | 64.8 |
+| L7 high | 3426 / 3938 | 1584 / 1894 | 3477 / 3477 | 2.4 / 16.9 | 5.7 / 24.3 | 563 / 604 | 583.4 / 1200.0 / 1283.2 | 4.4% / 0.0% / 15.6% / 80.0% | 45.2 |
+| L7 medium | 2418 / 2596 | 1514 / 1848 | 2677 / 3539 | 6.9 / 298 | 3.0 / 275 | 376 / 427 | 433.3 / 816.6 / 900.0 | 5.0% / 0.0% / 8.3% / 86.7% | 35.6 |
+| L7 low | 944 / 966 | 482 / 588 | 1138 / 2292 | 93.9 / 117 | 1.7 / 92.3 | 104 / 124 | 150.0 / 166.7 / 200.0 | 0.0% / 0.0% / 0.0% / 100.0% | 31.6 |
+| L1 high | 1974 / 2046 | 1505 / 1514 | 3189 / 3641 | 2.3 / 23.1 | 7.1 / 28.1 | 611 / 701 | 650.0 / 1350.0 / 1400.0 | 2.4% / 0.0% / 21.4% / 76.2% | 45.2 |
+| L8 high | 2370 / 2721 | 2743 / 2748 | 2574 / 2859 | 3.7 / 49.8 | 2.7 / 37.8 | 655 / 696 | 699.9 / 750.0 / 883.3 | 2.4% / 0.0% / 7.1% / 90.5% | 57.5 |
+| L11 high | 2622 / 2647 | 2037 / 2090 | 1881 / 1932 | 2.9 / 5.8 | 2.3 / 3.3 | 623 / 647 | 649.9 / 1333.3 / 1333.3 | 2.4% / 0.0% / 11.9% / 85.7% | 51.0 |
+| L12 high | 2667 / 3211 | 1793 / 2394 | 2935 / 3100 | 1.6 / 9.1 | 3.2 / 23.3 | 620 / 761 | 649.9 / 1333.3 / 1333.4 | 9.5% / 0.0% / 14.3% / 76.2% | 54.2 |
+| L13 high | 3708 / 4604 | 3048 / 3191 | 3840 / 4219 | 2.7 / 20.4 | 7.8 / 44.3 | 799 / 856 | 833.3 / 1699.9 / 1733.3 | 17.1% / 0.0% / 5.7% / 77.1% | 64.8 |
 
-Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 2 of 24.
+Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 9 of 24.
 
 ## Chrome, WebGL turned off
 
-Chrome/159.0.8154.108, renderer `none`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `cbc69819fde3d06f…`, measured 2026-12-29 04:04:30 UTC. Browser stalls: none.
+Chrome/159.0.8154.108, renderer `none`, window 1920 × 1080, 3 fresh browsers per row, page SHA-256 `da922d096d44c332…`, measured 2026-12-29 17:57:49 UTC. Browser stalls: none.
 
 Start-up (default experiment, Level 1, at the row's quality), median / 95th percentile in ms from navigation start:
 
 | Row | DOMContentLoaded end | App initialised | Models ready | Controls present | Controls visible | First input | First response | Render submitted | Render completed (fence) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 325 / 330 | 346 / 350 | – | 346 / 350 | 346 / 351 | 374 / 379 | 625 / 632 | – | – |
-| L7 medium | 346 / 357 | 366 / 399 | – | 366 / 399 | 366 / 400 | 394 / 433 | 645 / 680 | – | – |
-| L7 low | 334 / 335 | 354 / 364 | – | 354 / 364 | 355 / 364 | 382 / 394 | 647 / 678 | – | – |
-| L1 high | 373 / 390 | 388 / 430 | – | 388 / 430 | 388 / 430 | 415 / 462 | 675 / 707 | – | – |
-| L8 high | 220 / 325 | 345 / 428 | – | 345 / 428 | 345 / 429 | 374 / 456 | 624 / 633 | – | – |
-| L11 high | 417 / 422 | 376 / 423 | – | 376 / 423 | 381 / 423 | 423 / 459 | 694 / 708 | – | – |
-| L12 high | 203 / 417 | 386 / 504 | – | 386 / 504 | 391 / 504 | 417 / 536 | 666 / 676 | – | – |
-| L13 high | 190 / 387 | 439 / 558 | – | 439 / 558 | 439 / 558 | 468 / 590 | 649 / 751 | – | – |
+| L7 high | 148 / 296 | 290 / 312 | – | 290 / 312 | 290 / 312 | 311 / 339 | 545 / 617 | – | – |
+| L7 medium | 382 / 396 | 398 / 537 | – | 398 / 537 | 399 / 538 | 428 / 568 | 706 / 742 | – | – |
+| L7 low | 341 / 393 | 361 / 372 | – | 361 / 372 | 365 / 372 | 394 / 412 | 636 / 655 | – | – |
+| L1 high | 345 / 388 | 364 / 427 | – | 364 / 427 | 364 / 428 | 394 / 460 | 649 / 726 | – | – |
+| L8 high | 258 / 263 | 216 / 232 | – | 216 / 232 | 221 / 235 | 258 / 264 | 558 / 584 | – | – |
+| L11 high | 388 / 441 | 433 / 472 | – | 433 / 472 | 433 / 472 | 471 / 502 | 736 / 756 | – | – |
+| L12 high | 361 / 383 | 370 / 382 | – | 370 / 382 | 371 / 382 | 398 / 409 | 653 / 681 | – | – |
+| L13 high | 228 / 232 | 198 / 203 | – | 198 / 203 | 202 / 206 | 228 / 233 | 507 / 517 | – | – |
 
 After start-up, median / 95th percentile:
 
 | Row | Requested experiment load (ms) | Quality rebuild (ms) | Warm reload (ms) | Instrument redraw (ms) | Script per 3D frame (ms) | GPU per frame (ms) | Frame interval median / p95 / max (ms) | Frames ≤17 / 17–20 / 20–34 / >34 ms | JS heap (MB) |
 |---|---|---|---|---|---|---|---|---|---|
-| L7 high | 106 / 121 | – | 418 / 559 | 2.0 / 29.2 | – | – | – | – | 9.5 |
-| L7 medium | 102 / 108 | – | 343 / 355 | 2.1 / 32.7 | – | – | – | – | 9.5 |
-| L7 low | 106 / 116 | – | 410 / 468 | 2.1 / 34.2 | – | – | – | – | 9.5 |
-| L1 high | 12.3 / 23.2 | – | 424 / 759 | 16.7 / 44.9 | – | – | – | – | 9.5 |
-| L8 high | 36.6 / 44.8 | – | 293 / 459 | 28.8 / 44.8 | – | – | – | – | 9.5 |
-| L11 high | 64.7 / 352 | – | 446 / 709 | 25.6 / 40.5 | – | – | – | – | 9.5 |
-| L12 high | 34.5 / 41.8 | – | 463 / 540 | 1.4 / 4.6 | – | – | – | – | 9.5 |
-| L13 high | 88.9 / 92.2 | – | 516 / 612 | 26.7 / 44.8 | – | – | – | – | 9.5 |
+| L7 high | 35.5 / 42.1 | – | 127 / 274 | 2.0 / 29.0 | – | – | – | – | 9.5 |
+| L7 medium | 55.4 / 56.5 | – | 277 / 370 | 3.0 / 37.9 | – | – | – | – | 9.5 |
+| L7 low | 88.8 / 89.1 | – | 344 / 380 | 15.3 / 45.2 | – | – | – | – | 9.5 |
+| L1 high | 13.7 / 20.7 | – | 366 / 656 | 27.2 / 43.7 | – | – | – | – | 9.5 |
+| L8 high | 40.4 / 60.9 | – | 228 / 565 | 30.4 / 50.7 | – | – | – | – | 9.5 |
+| L11 high | 178 / 227 | – | 337 / 467 | 27.4 / 45.8 | – | – | – | – | 9.5 |
+| L12 high | 26.6 / 33.9 | – | 542 / 571 | 1.4 / 13.7 | – | – | – | – | 9.5 |
+| L13 high | 23.0 / 23.6 | – | 458 / 591 | 27.9 / 46.0 | – | – | – | – | 9.5 |
 
-Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 4 of 24.
+Errors recorded: none. Runs whose first key turn only took up backlash (no beam change, so no first_beam_change_ms): 9 of 24.
+
+
 
 ## Earlier reports
 

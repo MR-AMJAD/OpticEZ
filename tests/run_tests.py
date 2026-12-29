@@ -71,7 +71,10 @@ def redraw(c, knob, frames=40, with3d=True):
     percentile of the instruments alone and of instruments plus 3D, and whether WebGL is software."""
     r = c.run(f"""(async()=>{{const a=[],b=[],v=AT.app.view,k={knob},f=()=>new Promise(r=>requestAnimationFrame(r));
       for(let i=0;i<{frames};i++){{await f();AT.app.act(k,.001);const t=performance.now();AT.app.render();const u=performance.now();
-      if({'true' if with3d else 'false'}&&v)v.render();const w=performance.now();a.push(u-t);b.push(w-t);}}
+      if({'true' if with3d else 'false'}&&v)v.render();const w=performance.now();a.push(u-t);b.push(w-t);
+      // Report completed frames to DevTools outside the measured interval. A stalled
+      // renderer still trips the 120 s socket timeout. All frames count toward p95.
+      if((i+1)%5===0)console.debug('redraw progress',i+1,{frames});}}
       const q=(x,p)=>x.sort((m,n)=>m-n)[Math.min(x.length-1,Math.floor(p*x.length))];
       let soft=true;try{{const g=document.createElement('canvas').getContext('webgl'),e=g&&g.getExtension('WEBGL_debug_renderer_info');
         soft=!g||/swiftshader|llvmpipe|software|basic render/i.test(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'');}}catch(e){{}}

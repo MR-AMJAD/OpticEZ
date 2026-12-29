@@ -11978,7 +11978,7 @@ void main() {
       const wp = (x, col, t) => `<rect x="${x - 3}" y="${Y2 - 14}" width="6" height="28" fill="${col}" fill-opacity=".7"/><text x="${x}" y="${Y2 - 22}">${t}</text>`;
       parts += wp(q.x, '#9fc8d8', 'λ/4') + wp(h.x, '#e2c77d', 'λ/2') +
         `<rect x="${b.x - 9}" y="${Y2 - 9}" width="18" height="18" fill="#9fc8d8" fill-opacity=".45" stroke="#d8eef5"/><path d="M${b.x - 9} ${Y2 - 9}L${b.x + 9} ${Y2 + 9}" stroke="#d8eef5"/><text x="${b.x}" y="${Y2 - 16}">${P.pbs}</text>` +
-        `<path class="side" data-beam="output" d="M${b.x} ${Y2 + 9}V${Y2 + 46}" stroke="#8d9791" stroke-width="1.5" stroke-dasharray="3 5"/><rect x="${b.x - 10}" y="${Y2 + 46}" width="20" height="12" rx="2" fill="#454d52"/>` + side(b.x + 19, Y2 + 84, P.rejected, 'end') +
+        `<path class="side" data-beam="output" d="M${b.x} ${Y2 + 9}V${Y2 + 46}" stroke="#8d9791" stroke-width="1.5" stroke-dasharray="3 5"/><rect x="${b.x - 10}" y="${Y2 + 46}" width="20" height="12" rx="2" fill="#454d52"/>` + `<text x="${b.x - 16}" y="${Y2 + 59}" style="text-anchor:end" textLength="6.1em" lengthAdjust="spacingAndGlyphs">${P.rejected}</text>` +
         `<rect x="${m.x}" y="${Y2 - 17}" width="22" height="34" rx="3" fill="#454d52"/><text x="${m.x + 14}" y="${Y2 + 42}">${P.meter}</text>`;
     }
     if (cfg.aom) {

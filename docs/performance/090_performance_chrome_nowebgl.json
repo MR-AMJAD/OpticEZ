@@ -1,6 +1,6 @@
 {
  "html": "AlignmentTrainer.html",
- "html_sha256": "cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11",
+ "html_sha256": "da922d096d44c332f41c83f41c67aff95d8a2911de0a7fcbf2c6ddd836f12c80",
  "mode": "nowebgl",
  "gpu": false,
  "resolution": [
@@ -10,7 +10,7 @@
  "repeats": 3,
  "os": "Windows-11-10.0.26300-SP0",
  "python": "3.12.9",
- "date": "2026-12-29 04:04:30 UTC",
+ "date": "2026-12-29 17:57:49 UTC",
  "competing_load": "none started by this script; other programs on the machine were not controlled",
  "browser_stalls": [],
  "runs": {
@@ -20,69 +20,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 325.3,
-     "p95": 330,
-     "max": 330
+     "median": 148.3,
+     "p95": 296.3,
+     "max": 296.3
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 326.9,
-     "p95": 331.5,
-     "max": 331.5
+     "median": 149.4,
+     "p95": 297.9,
+     "max": 297.9
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 346,
-     "p95": 349.5,
-     "max": 349.5
+     "median": 289.5,
+     "p95": 312.3,
+     "max": 312.3
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 346,
-     "p95": 349.6,
-     "max": 349.6
+     "median": 289.5,
+     "p95": 312.3,
+     "max": 312.3
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 346.2,
-     "p95": 350.7,
-     "max": 350.7
+     "median": 289.6,
+     "p95": 312.5,
+     "max": 312.5
     },
     "first_input_ms": {
      "n": 3,
-     "median": 373.9,
-     "p95": 378.7,
-     "max": 378.7
+     "median": 310.8,
+     "p95": 338.9,
+     "max": 338.9
     },
     "first_response_ms": {
      "n": 3,
-     "median": 624.8,
-     "p95": 631.5,
-     "max": 631.5
+     "median": 545.1,
+     "p95": 616.9,
+     "max": 616.9
     },
     "first_beam_change_ms": {
      "n": 2,
-     "median": 631.5,
-     "p95": 631.5,
-     "max": 631.5
+     "median": 616.9,
+     "p95": 616.9,
+     "max": 616.9
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 105.6,
-     "p95": 121.4,
-     "max": 121.4
+     "median": 35.5,
+     "p95": 42.1,
+     "max": 42.1
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 417.5,
-     "p95": 559.3,
-     "max": 559.3
+     "median": 127.1,
+     "p95": 273.5,
+     "max": 273.5
     },
     "instrument_redraw_ms": {
      "n": 360,
      "median": 2,
-     "p95": 29.2,
-     "max": 44
+     "p95": 29,
+     "max": 56.2
     },
     "js_heap_mb": {
      "n": 3,
@@ -112,69 +112,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 346.3,
-     "p95": 356.7,
-     "max": 356.7
+     "median": 382.2,
+     "p95": 396.2,
+     "max": 396.2
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 348,
-     "p95": 358.5,
-     "max": 358.5
+     "median": 391.2,
+     "p95": 396.9,
+     "max": 396.9
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 366.1,
-     "p95": 399.4,
-     "max": 399.4
+     "median": 397.8,
+     "p95": 537.3,
+     "max": 537.3
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 366.1,
-     "p95": 399.4,
-     "max": 399.4
+     "median": 397.9,
+     "p95": 537.3,
+     "max": 537.3
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 366.2,
-     "p95": 399.6,
-     "max": 399.6
+     "median": 399.4,
+     "p95": 537.6,
+     "max": 537.6
     },
     "first_input_ms": {
      "n": 3,
-     "median": 393.6,
-     "p95": 432.9,
-     "max": 432.9
+     "median": 428.3,
+     "p95": 567.8,
+     "max": 567.8
     },
     "first_response_ms": {
      "n": 3,
-     "median": 645.2,
-     "p95": 680,
-     "max": 680
+     "median": 705.8,
+     "p95": 742.2,
+     "max": 742.2
     },
     "first_beam_change_ms": {
      "n": 2,
-     "median": 680,
-     "p95": 680,
-     "max": 680
+     "median": 742.2,
+     "p95": 742.2,
+     "max": 742.2
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 101.6,
-     "p95": 108.1,
-     "max": 108.1
+     "median": 55.4,
+     "p95": 56.5,
+     "max": 56.5
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 342.9,
-     "p95": 355.1,
-     "max": 355.1
+     "median": 277.2,
+     "p95": 369.6,
+     "max": 369.6
     },
     "instrument_redraw_ms": {
      "n": 360,
-     "median": 2.1,
-     "p95": 32.7,
-     "max": 43.5
+     "median": 3,
+     "p95": 37.9,
+     "max": 50.8
     },
     "js_heap_mb": {
      "n": 3,
@@ -204,69 +204,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 334,
-     "p95": 334.9,
-     "max": 334.9
+     "median": 341,
+     "p95": 393.2,
+     "max": 393.2
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 335.6,
-     "p95": 336.6,
-     "max": 336.6
+     "median": 342.7,
+     "p95": 394.1,
+     "max": 394.1
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 354.4,
-     "p95": 363.6,
-     "max": 363.6
+     "median": 361.1,
+     "p95": 371.9,
+     "max": 371.9
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 354.4,
-     "p95": 363.7,
-     "max": 363.7
+     "median": 361.2,
+     "p95": 372,
+     "max": 372
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 354.6,
-     "p95": 364.1,
-     "max": 364.1
+     "median": 364.8,
+     "p95": 372.1,
+     "max": 372.1
     },
     "first_input_ms": {
      "n": 3,
-     "median": 381.7,
-     "p95": 394.4,
-     "max": 394.4
+     "median": 393.8,
+     "p95": 412.1,
+     "max": 412.1
     },
     "first_response_ms": {
      "n": 3,
-     "median": 647.3,
-     "p95": 678,
-     "max": 678
+     "median": 636.5,
+     "p95": 654.8,
+     "max": 654.8
     },
     "first_beam_change_ms": {
-     "n": 3,
-     "median": 647.3,
-     "p95": 678,
-     "max": 678
+     "n": 2,
+     "median": 654.8,
+     "p95": 654.8,
+     "max": 654.8
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 106.4,
-     "p95": 116,
-     "max": 116
+     "median": 88.8,
+     "p95": 89.1,
+     "max": 89.1
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 410.3,
-     "p95": 467.8,
-     "max": 467.8
+     "median": 344.5,
+     "p95": 380.1,
+     "max": 380.1
     },
     "instrument_redraw_ms": {
      "n": 360,
-     "median": 2.1,
-     "p95": 34.2,
-     "max": 45.7
+     "median": 15.3,
+     "p95": 45.2,
+     "max": 56.9
     },
     "js_heap_mb": {
      "n": 3,
@@ -286,7 +286,9 @@
    "dpr": 1,
    "scene": null,
    "errors": [],
-   "notes": []
+   "notes": [
+    "the first key turn moved no beam within 5 s (mount backlash or a screw end): first_beam_change_ms not recorded for this run"
+   ]
   },
   "L1 high": {
    "level": 1,
@@ -294,69 +296,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 372.8,
-     "p95": 389.6,
-     "max": 389.6
+     "median": 345.2,
+     "p95": 387.6,
+     "max": 387.6
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 373.6,
-     "p95": 391.4,
-     "max": 391.4
+     "median": 351.9,
+     "p95": 389.4,
+     "max": 389.4
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 387.6,
-     "p95": 429.8,
-     "max": 429.8
+     "median": 364.2,
+     "p95": 427.3,
+     "max": 427.3
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 387.6,
-     "p95": 429.8,
-     "max": 429.8
+     "median": 364.2,
+     "p95": 427.4,
+     "max": 427.4
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 387.9,
-     "p95": 429.9,
-     "max": 429.9
+     "median": 364.5,
+     "p95": 427.6,
+     "max": 427.6
     },
     "first_input_ms": {
      "n": 3,
-     "median": 415.4,
-     "p95": 461.8,
-     "max": 461.8
+     "median": 393.6,
+     "p95": 459.9,
+     "max": 459.9
     },
     "first_response_ms": {
      "n": 3,
-     "median": 675.2,
-     "p95": 706.8,
-     "max": 706.8
+     "median": 649.3,
+     "p95": 725.7,
+     "max": 725.7
     },
     "first_beam_change_ms": {
      "n": 2,
-     "median": 675.2,
-     "p95": 675.2,
-     "max": 675.2
+     "median": 725.7,
+     "p95": 725.7,
+     "max": 725.7
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 12.3,
-     "p95": 23.2,
-     "max": 23.2
+     "median": 13.7,
+     "p95": 20.7,
+     "max": 20.7
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 424.3,
-     "p95": 758.9,
-     "max": 758.9
+     "median": 366.2,
+     "p95": 655.6,
+     "max": 655.6
     },
     "instrument_redraw_ms": {
      "n": 360,
-     "median": 16.7,
-     "p95": 44.9,
-     "max": 81.9
+     "median": 27.2,
+     "p95": 43.7,
+     "max": 50.5
     },
     "js_heap_mb": {
      "n": 3,
@@ -386,69 +388,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 219.6,
-     "p95": 325.2,
-     "max": 325.2
+     "median": 257.5,
+     "p95": 263.3,
+     "max": 263.3
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 221.2,
-     "p95": 327,
-     "max": 327
+     "median": 258.3,
+     "p95": 264,
+     "max": 264
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 344.8,
-     "p95": 428.3,
-     "max": 428.3
+     "median": 216.2,
+     "p95": 231.5,
+     "max": 231.5
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 344.8,
-     "p95": 428.3,
-     "max": 428.3
+     "median": 216.3,
+     "p95": 231.5,
+     "max": 231.5
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 345,
-     "p95": 428.6,
-     "max": 428.6
+     "median": 220.7,
+     "p95": 234.6,
+     "max": 234.6
     },
     "first_input_ms": {
      "n": 3,
-     "median": 373.6,
-     "p95": 455.9,
-     "max": 455.9
+     "median": 258,
+     "p95": 263.6,
+     "max": 263.6
     },
     "first_response_ms": {
      "n": 3,
-     "median": 624,
-     "p95": 633.4,
-     "max": 633.4
+     "median": 557.9,
+     "p95": 584.3,
+     "max": 584.3
     },
     "first_beam_change_ms": {
-     "n": 3,
-     "median": 624,
-     "p95": 633.4,
-     "max": 633.4
+     "n": 2,
+     "median": 584.3,
+     "p95": 584.3,
+     "max": 584.3
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 36.6,
-     "p95": 44.8,
-     "max": 44.8
+     "median": 40.4,
+     "p95": 60.9,
+     "max": 60.9
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 293.2,
-     "p95": 458.6,
-     "max": 458.6
+     "median": 227.9,
+     "p95": 565,
+     "max": 565
     },
     "instrument_redraw_ms": {
      "n": 360,
-     "median": 28.8,
-     "p95": 44.8,
-     "max": 91.6
+     "median": 30.4,
+     "p95": 50.7,
+     "max": 86.7
     },
     "js_heap_mb": {
      "n": 3,
@@ -468,7 +470,9 @@
    "dpr": 1,
    "scene": null,
    "errors": [],
-   "notes": []
+   "notes": [
+    "the first key turn moved no beam within 5 s (mount backlash or a screw end): first_beam_change_ms not recorded for this run"
+   ]
   },
   "L11 high": {
    "level": 11,
@@ -476,69 +480,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 416.6,
-     "p95": 422.3,
-     "max": 422.3
+     "median": 387.5,
+     "p95": 441,
+     "max": 441
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 417.4,
-     "p95": 423.1,
-     "max": 423.1
+     "median": 389.5,
+     "p95": 441.7,
+     "max": 441.7
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 376.1,
-     "p95": 423,
-     "max": 423
+     "median": 432.6,
+     "p95": 471.6,
+     "max": 471.6
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 376.1,
-     "p95": 423,
-     "max": 423
+     "median": 432.7,
+     "p95": 471.6,
+     "max": 471.6
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 381.1,
-     "p95": 423.3,
-     "max": 423.3
+     "median": 432.9,
+     "p95": 471.9,
+     "max": 471.9
     },
     "first_input_ms": {
      "n": 3,
-     "median": 422.7,
-     "p95": 459,
-     "max": 459
+     "median": 471,
+     "p95": 502.5,
+     "max": 502.5
     },
     "first_response_ms": {
      "n": 3,
-     "median": 694,
-     "p95": 707.6,
-     "max": 707.6
+     "median": 735.9,
+     "p95": 756.2,
+     "max": 756.2
     },
     "first_beam_change_ms": {
      "n": 3,
-     "median": 694,
-     "p95": 707.6,
-     "max": 707.6
+     "median": 735.9,
+     "p95": 756.2,
+     "max": 756.2
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 64.7,
-     "p95": 351.5,
-     "max": 351.5
+     "median": 178.1,
+     "p95": 226.8,
+     "max": 226.8
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 446.5,
-     "p95": 708.9,
-     "max": 708.9
+     "median": 336.8,
+     "p95": 467,
+     "max": 467
     },
     "instrument_redraw_ms": {
      "n": 360,
-     "median": 25.6,
-     "p95": 40.5,
-     "max": 70.6
+     "median": 27.4,
+     "p95": 45.8,
+     "max": 53.5
     },
     "js_heap_mb": {
      "n": 3,
@@ -566,69 +570,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 203.4,
-     "p95": 416.7,
-     "max": 416.7
+     "median": 360.7,
+     "p95": 383.3,
+     "max": 383.3
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 205.1,
-     "p95": 417.3,
-     "max": 417.3
+     "median": 362.7,
+     "p95": 384,
+     "max": 384
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 385.5,
-     "p95": 504,
-     "max": 504
+     "median": 370.3,
+     "p95": 382.2,
+     "max": 382.2
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 385.5,
-     "p95": 504,
-     "max": 504
+     "median": 370.3,
+     "p95": 382.2,
+     "max": 382.2
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 390.6,
-     "p95": 504.4,
-     "max": 504.4
+     "median": 370.6,
+     "p95": 382.5,
+     "max": 382.5
     },
     "first_input_ms": {
      "n": 3,
-     "median": 417.1,
-     "p95": 535.7,
-     "max": 535.7
+     "median": 397.7,
+     "p95": 408.9,
+     "max": 408.9
     },
     "first_response_ms": {
      "n": 3,
-     "median": 666.4,
-     "p95": 675.8,
-     "max": 675.8
+     "median": 652.7,
+     "p95": 681.2,
+     "max": 681.2
     },
     "first_beam_change_ms": {
-     "n": 2,
-     "median": 675.8,
-     "p95": 675.8,
-     "max": 675.8
+     "n": 1,
+     "median": 652.7,
+     "p95": 652.7,
+     "max": 652.7
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 34.5,
-     "p95": 41.8,
-     "max": 41.8
+     "median": 26.6,
+     "p95": 33.9,
+     "max": 33.9
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 462.7,
-     "p95": 539.8,
-     "max": 539.8
+     "median": 542.2,
+     "p95": 571.2,
+     "max": 571.2
     },
     "instrument_redraw_ms": {
      "n": 360,
      "median": 1.4,
-     "p95": 4.6,
-     "max": 46
+     "p95": 13.7,
+     "max": 49.3
     },
     "js_heap_mb": {
      "n": 3,
@@ -649,6 +653,7 @@
    "scene": null,
    "errors": [],
    "notes": [
+    "the first key turn moved no beam within 5 s (mount backlash or a screw end): first_beam_change_ms not recorded for this run",
     "the first key turn moved no beam within 5 s (mount backlash or a screw end): first_beam_change_ms not recorded for this run"
    ]
   },
@@ -658,69 +663,69 @@
    "timings": {
     "navigation_to_dom_ms": {
      "n": 3,
-     "median": 190.3,
-     "p95": 387.1,
-     "max": 387.1
+     "median": 228,
+     "p95": 232.5,
+     "max": 232.5
     },
     "navigation_to_load_ms": {
      "n": 3,
-     "median": 193.7,
-     "p95": 387.9,
-     "max": 387.9
+     "median": 228.8,
+     "p95": 233.3,
+     "max": 233.3
     },
     "app_initialized_ms": {
      "n": 3,
-     "median": 439,
-     "p95": 557.8,
-     "max": 557.8
+     "median": 198.1,
+     "p95": 203.2,
+     "max": 203.2
     },
     "controls_present_ms": {
      "n": 3,
-     "median": 439,
-     "p95": 557.8,
-     "max": 557.8
+     "median": 198.1,
+     "p95": 203.2,
+     "max": 203.2
     },
     "controls_visible_ms": {
      "n": 3,
-     "median": 439.1,
-     "p95": 558,
-     "max": 558
+     "median": 201.5,
+     "p95": 206.2,
+     "max": 206.2
     },
     "first_input_ms": {
      "n": 3,
-     "median": 468.3,
-     "p95": 589.6,
-     "max": 589.6
+     "median": 228.3,
+     "p95": 233,
+     "max": 233
     },
     "first_response_ms": {
      "n": 3,
-     "median": 649.2,
-     "p95": 751,
-     "max": 751
+     "median": 507,
+     "p95": 516.9,
+     "max": 516.9
     },
     "first_beam_change_ms": {
-     "n": 3,
-     "median": 649.2,
-     "p95": 751,
-     "max": 751
+     "n": 1,
+     "median": 499.9,
+     "p95": 499.9,
+     "max": 499.9
     },
     "requested_experiment_load_ms": {
      "n": 3,
-     "median": 88.9,
-     "p95": 92.2,
-     "max": 92.2
+     "median": 23,
+     "p95": 23.6,
+     "max": 23.6
     },
     "warm_reload_models_ms": {
      "n": 3,
-     "median": 515.5,
-     "p95": 612.5,
-     "max": 612.5
+     "median": 457.5,
+     "p95": 590.8,
+     "max": 590.8
     },
     "instrument_redraw_ms": {
      "n": 360,
-     "median": 26.7,
-     "p95": 44.8,
-     "max": 55.2
+     "median": 27.9,
+     "p95": 46,
+     "max": 51.1
     },
     "js_heap_mb": {
      "n": 3,
@@ -740,7 +745,10 @@
    "dpr": 1,
    "scene": null,
    "errors": [],
-   "notes": []
+   "notes": [
+    "the first key turn moved no beam within 5 s (mount backlash or a screw end): first_beam_change_ms not recorded for this run",
+    "the first key turn moved no beam within 5 s (mount backlash or a screw end): first_beam_change_ms not recorded for this run"
+   ]
   }
  },
  "definitions": "default start-up figures are Level 1 (OpticEZ always opens there) at the requested quality; requested_experiment_load_ms and quality_rebuild_ms are timed from their own call; no figure measures physical display presentation",
