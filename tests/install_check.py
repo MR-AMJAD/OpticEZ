@@ -145,10 +145,29 @@ def one(exe, kind, full):
     nob = "import os,sys,webbrowser\nwebbrowser.open=lambda *a,**k:False\ndef no(*a):raise OSError\nos.startfile=no\nfrom opticez.cli import main\nsys.exit(main([]))"
     r = run([py, "-c", nob], home)
     check(where, "when no browser can be opened it says so and shows the file", r.returncode == 1 and str(page) in r.stderr and "Traceback" not in r.all, r.all[:300])
-    # No network: every socket call is made to fail, and the usual modules are not even loaded.
-    code = ("import sys,socket\ndef no(*a,**k):raise RuntimeError('network')\nsocket.socket.connect=no;socket.create_connection=no;socket.getaddrinfo=no\n"
-            "base=set(sys.modules)\nfrom opticez.cli import main\nr=main(['--no-open'])\nprint(sorted({'http.client','urllib.request','ssl','asyncio'}&(set(sys.modules)-base)),r)")
-    r = run([py, "-c", code], home); check(where, "the launcher makes no network call and loads no network module", r.stdout.splitlines()[-1:] == ["[] 0"], r.all[-300:])
+    # Path.as_uri itself imports urllib.request on 3.14. Exclude only modules
+    # loaded by that operation, and record attempts even if the caller catches the error.
+    code = """
+import sys, socket, pathlib
+attempts = []
+def no(*args, **kwargs):
+    attempts.append('network')
+    raise RuntimeError('network')
+def audit(event, args):
+    if event.startswith('socket.') or event in ('urllib.Request', 'http.client.connect'):
+        no()
+sys.addaudithook(audit)
+socket.socket.connect = socket.create_connection = socket.getaddrinfo = no
+pathlib.Path.cwd().as_uri()
+base = set(sys.modules)
+from opticez.cli import main
+result = main(['--no-open'])
+extra = {'http.client','urllib.request','ssl','asyncio'} & (set(sys.modules) - base)
+print(attempts, sorted(extra), result)
+"""
+    r = run([py, "-c", code], home)
+    check(where, "offline launch with no socket attempts or unexpected network imports",
+          r.returncode == 0 and r.stdout.splitlines()[-1:] == ["[] [] 0"], r.all[-300:])
     launcher_cases.run_cases(run, [cmd], py, PAGE, WORK / f"cases {ver} {kind}", lambda n, ok, detail="": check(where, "files: " + n, ok, detail), lambda n, why: not_applicable.append(f"{where}: {n}: {why}"))
     if full:
         browser_and_upgrade(where, py, cmd, home, env)
