@@ -1,0 +1,21 @@
+{
+ "name": "OpticEZ",
+ "version": "0.9.0",
+ "html_sha256": "cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11",
+ "html_bytes": 1406218,
+ "experiments": [
+  "Level 1: Two-pinhole beam walk",
+  "Level 2: Height and levelling",
+  "Level 3: Lens centring and tilt",
+  "Level 4: Telescope collimation",
+  "Level 5: 4f relay",
+  "Level 6: Objective aperture",
+  "Level 7: Fiber coupling",
+  "Level 8: Michelson interferometer",
+  "Level 9: Mach-Zehnder",
+  "Level 10: Spatial filter",
+  "Level 11: Fabry-Perot cavity",
+  "Level 12: Waveplates and PBS",
+  "Level 13: AOM double pass"
+ ]
+}

@@ -1,0 +1,192 @@
+/* Question bank for Assessment mode (review C6). Three scenario questions per level, each with four
+   choices: the right one first in the list here (the app shuffles them with the start's seed), and
+   distractors built on common misconceptions. why: the explanation shown after answering. */
+(function (root) {
+  'use strict';
+  const AT = root.AT = root.AT || {};
+  const Q = (q, right, wrong, why) => ({ q, choices: [right, ...wrong], answer: 0, why });
+  AT.questions = {
+    1: [
+      Q('The spot is centred on iris 1 but off on iris 2. Which mirror do you turn first in the usual walk?',
+        'M2, the mirror nearer the irises, to bring iris 2 in; then M1 again for iris 1',
+        ['M1 only, until both irises are centred', 'Both mirrors by the same amount in the same direction', 'Neither: move iris 2 onto the beam'],
+        'The usual walk sets the near iris with the far mirror (M1) and the far iris with the near mirror (M2); each correction slightly undoes the other, so the walk converges over a few rounds when done in that order.'),
+      Q('You walk the beam but the errors grow each round. What is the likely cause?',
+        'The mirrors are used the wrong way round: M2 on the near iris and M1 on the far one',
+        ['The irises are too small', 'Backlash in the screws', 'The laser power is too low'],
+        'With the assignment reversed, each step overshoots by more than it corrects (the walk ratio exceeds one), so the walk diverges.'),
+      Q('Why align on Low power and zoom in to judge the last few tenths of a millimetre?',
+        'At full power the spot glares and fills the hole, so small offsets look centred',
+        ['Low power makes the beam narrower', 'The meter only works on Low', 'Full power heats the mirrors and moves them'],
+        'Glare saturates the view; the half-power outline on a zoomed view shows where the beam centre really is.')
+    ],
+    2: [
+      Q('The beam height is right at the near end of the rail and wrong at the far end. What is off?',
+        'The beam angle: it is tilted up or down relative to the table',
+        ['Only the height at M2', 'The rail is too short', 'The laser wavelength'],
+        'Equal height at two points along the rail means parallel to the table; a difference between near and far is an angle.'),
+      Q('Which reference should you set with M1 and which with M2?',
+        'The near point with M1 and the far point with M2, repeated until both hold',
+        ['The far point with M1 and the near point with M2', 'Only the far point, with both mirrors', 'Only the near point; the far end follows'],
+        'The same walk as Level 1: the mirror farther from a reference has the longer lever on the angle.'),
+      Q('Why is a single iris on a rail as good as two fixed irises here?',
+        'Sliding it gives two (or more) reference heights along the same line',
+        ['It blocks stray light', 'It measures the beam size', 'It removes the need for a second mirror'],
+        'Two points define the beam line; a movable iris supplies both.')
+    ],
+    3: [
+      Q('How can you tell lens decentre from lens tilt?',
+        'Decentre moves the transmitted spot on the camera; tilt mainly moves the back-reflection and shifts the spot only a little',
+        ['Both move only the camera spot, by different amounts', 'Tilt changes the focal length, decentre does not', 'You cannot tell them apart without removing the lens'],
+        'A decentred lens deflects the beam by decentre/f. A tilted lens turns the surface normal, so the reflection from the curved face swings by about twice the tilt while the transmitted beam moves by only a small first-order amount.'),
+      Q('Centring first and then tilting takes several rounds. Why?',
+        'Tilt also shifts the transmitted beam a little, so fixing the tilt slightly undoes the centring',
+        ['The camera is too far away', 'The lens has backlash', 'The back-reflection is too dim'],
+        'The two adjustments are coupled to first order; iterating converges because the coupling is small.'),
+      Q('Where should the back-reflection be when the lens is centred and square to the beam?',
+        'Straight back through the iris hole, on the incoming beam',
+        ['Off to the side by twice the tilt', 'On the camera', 'There is no back-reflection from a coated lens'],
+        'A centred, square curved surface sends light back along the axis (a few percent reflect even when coated).')
+    ],
+    4: [
+      Q('What does a change in the shear-plate fringe orientation tell you?',
+        'The wavefront curvature changed: the fringes lie along the reference line only when the beam is collimated',
+        ['The beam moved sideways', 'The laser power changed', 'The beam became elliptical'],
+        'A wedged shear plate shows fringes whose angle follows the curvature: tan φ = s/(2nαR); collimated (R infinite) gives fringes along the reference line.'),
+      Q('The fringes are tilted clockwise. What do you change?',
+        'The lens spacing, in the direction that straightens the fringes',
+        ['The second lens position across the beam', 'The laser power', 'The camera distance'],
+        'Only the spacing sets the output curvature; sideways lens position steers the beam.'),
+      Q('The beam is collimated but off centre on the camera. What do you adjust?',
+        'The second lens across the beam (x, y)',
+        ['The lens spacing', 'The shear plate angle', 'Nothing: collimation fixes pointing'],
+        'Decentring the second lens steers the output; spacing and pointing are separate here.')
+    ],
+    5: [
+      Q('How can a relay give good collimation but poor pupil conjugation?',
+        'Spacing L1-L2 sets collimation, but the galvo-to-L1 distance sets where the scan pivots; both must be right',
+        ['Collimation and conjugation are the same condition', 'Only if the lenses are decentred', 'Only if the focal lengths are equal'],
+        'A 4f relay images the galvo onto the pupil only when the galvo sits f1 before L1 and the lenses are f1+f2 apart; one condition can hold without the other.'),
+      Q('What does a streak on the pupil camera during the scan mean?',
+        'The pupil is not imaged onto the galvo, so the beam walks over the pupil as it scans',
+        ['The scan is too fast', 'The beam is clipped', 'The beam is not collimated'],
+        'With correct conjugation the beam pivots in the pupil and stays still there while scanning.'),
+      Q('Why move L1 and L2 rather than only one lens?',
+        'Two conditions (pupil walk and collimation) need two adjustments',
+        ['One lens is fixed in a real relay', 'Moving one lens changes the magnification', 'To keep the beam centred'],
+        'Two independent errors call for two degrees of freedom.')
+    ],
+    6: [
+      Q('What is the difference between pupil decentre and coma here?',
+        'Decentre: the beam is off centre in the back aperture (clipping, lost power). Coma: the beam enters at an angle (a comatic tail on the focus)',
+        ['They are the same error seen on two cameras', 'Coma comes from the beam size', 'Decentre causes coma only'],
+        'Position in the back aperture and angle into the objective are separate degrees of freedom; the angle produces off-axis aberration.'),
+      Q('Why does the focus look worse when you only centre the beam in the aperture?',
+        'The beam can be centred but tilted, and the tilt gives coma',
+        ['Centring always improves the focus', 'The objective is defocused', 'The beam is too small'],
+        'Two conditions: centred and parallel to the axis. M2 and the objective tilt work together.'),
+      Q('Is the focus camera\'s "peak" a Strehl ratio?',
+        'No: it is relative to this beam\'s ideal focus; a Strehl ratio compares with a perfect lens at full aperture',
+        ['Yes, always', 'Only for small coma', 'Only at NA above 0.6'],
+        'The reading is normalised to the same Gaussian beam centred and aberration-free.')
+    ],
+    7: [
+      Q('How can you tell lateral offset, angle, defocus and mode-size mismatch apart?',
+        'Offset and angle are fixed by walking two mirrors; defocus by the stage, which also peaks; mode-size mismatch limits the best coupling no setting can beat',
+        ['They all look the same on the meter, so you cannot', 'Only offset matters for coupling', 'Mode-size mismatch is fixed with the stage'],
+        'The overlap integral separates them: the stage only finds the best focus; a size mismatch sets the maximum (the goal is 90% of that maximum).'),
+      Q('The meter barely reads anything at the start. What do you do first?',
+        'Check the beam reaches the coupler near centre (card), then search with small, systematic steps',
+        ['Turn the focus stage to its end', 'Switch the laser to Full and turn all knobs fast', 'Assume the fiber is broken'],
+        'Find the signal first; a fiber accepts light only in a narrow range of position and angle.'),
+      Q('You maximised with one mirror but the coupling is stuck below the goal. Why?',
+        'Position and angle are coupled: walk both mirrors together and re-peak',
+        ['The meter is saturated', 'The fiber is too long', 'Wrong wavelength'],
+        'One mirror fixes a combination of position and angle; the other combination needs the second mirror.')
+    ],
+    8: [
+      Q('Why might fringes disappear even after both beams overlap?',
+        'The arm lengths differ by more than the coherence length, or the beams are tilted so many fringes wash out',
+        ['The beam splitter is 50:50', 'The laser is too bright', 'The beams are too small'],
+        'Contrast needs the path difference inside the coherence length and nearly parallel wavefronts.'),
+      Q('On Hard (short-coherence source) the fringes appear only in a narrow range. What do you adjust slowly?',
+        'The arm length (fine stage), looking for the white-light fringes',
+        ['The mirror tilt only', 'The source power', 'The camera distance'],
+        'With about 10 µm coherence the arms must match to micrometres.'),
+      Q('Many straight fringes across the beam mean what?',
+        'A tilt between the two wavefronts; fewer, wider fringes as the tilt is removed',
+        ['A large path difference', 'Low contrast', 'A curved wavefront'],
+        'Fringe count across the beam is proportional to the tilt angle.')
+    ],
+    9: [
+      Q('Why does a 90:10 splitter reduce maximum visibility?',
+        'The two beams have unequal intensities, so they cannot cancel fully: V = 2√(I1 I2)/(I1 + I2)',
+        ['Because 90:10 splitters absorb light', 'Visibility does not depend on the ratio', 'Because the arms become unequal in length'],
+        'Perfect cancellation needs equal amplitudes; with unequal ones the dark fringe stays partly bright.'),
+      Q('The beams overlap at the near camera but not at the far card. What is off?',
+        'Their angles differ: the overlap is right in position but not in direction',
+        ['Their wavelengths differ', 'Their polarisation differs', 'Nothing: the near camera is enough'],
+        'Two points along the path fix both position and direction, as in Level 1.'),
+      Q('Where does the light go at a dark fringe of one output?',
+        'To the other output: the two outputs are complementary',
+        ['It is absorbed by the splitter', 'It is reflected back to the laser only', 'It is lost as heat'],
+        'Energy is conserved: the ports add up to the input.')
+    ],
+    10: [
+      Q('Why can a larger pinhole pass more power but filter less well?',
+        'It passes more of the scattered (high spatial frequency) light along with the main focus',
+        ['A larger pinhole focuses the beam better', 'It changes the laser wavelength', 'Filtering does not depend on size'],
+        'The pinhole is a low-pass filter in the focal plane; its size sets the cut-off.'),
+      Q('The transmitted power is low and the output shows rings. What is likely?',
+        'The pinhole is out of focus (along the beam) or off the focal spot',
+        ['The lens is too strong', 'The laser is on Low', 'The pinhole is too large'],
+        'Focus and lateral position both have to put the focal spot in the hole.'),
+      Q('How do you find the pinhole position from far off?',
+        'Defocus a little to make the spot bigger, find the light, centre, then refocus',
+        ['Turn the focus to its end', 'Remove the lens', 'Use full power to see it'],
+        'A larger spot is easier to find, then the search is refined.')
+    ],
+    11: [
+      Q('Does a strong first-order mode suggest a different error from a strong second-order mode?',
+        'Yes: first order points to offset or angle (misalignment); second order to waist size or position (mode mismatch)',
+        ['No, all higher modes mean the same thing', 'First order means the cavity is unstable', 'Second order means the laser is multimode'],
+        'Misalignment couples to odd orders (HG10, HG01); a waist mismatch couples to even orders (HG20, LG10).'),
+      Q('Why is the goal 90% of what these optics allow rather than 100% TEM00?',
+        'A fixed lens choice may not match the cavity mode exactly, so even perfect alignment leaves some light in other modes',
+        ['Because the meter is not accurate', 'Because cavities always lose 10%', 'Because TEM00 cannot exceed 90%'],
+        'The reachable maximum comes from the mode overlap of the input beam with the cavity mode.'),
+      Q('Why walk both mirrors together in this level?',
+        'Position and angle at the cavity both need fixing, and each mirror changes both',
+        ['To save time', 'Because one mirror is broken', 'It does not matter which mirror'],
+        'Two mirrors give the two degrees of freedom per axis.')
+    ],
+    12: [
+      Q('Why can the rejected port never reach zero with a finite-extinction PBS?',
+        'Some of the wrong polarisation leaks through: the leak is 1/(ER + 1) of the light',
+        ['Because the waveplates are imperfect only', 'Because the laser is unpolarised', 'Because of reflection at the meter'],
+        'Extinction ratio ER limits the contrast between the two ports even with perfect input polarisation.'),
+      Q('What does the quarter-wave plate do here?',
+        'Turns the elliptical input into linear light when its axis lies along the ellipse',
+        ['Rotates linear light by 90°', 'Splits the beam', 'Removes power'],
+        'A λ/4 plate converts elliptical to linear when aligned with the ellipse axes.'),
+      Q('After the quarter-wave plate the light is linear but at the wrong angle. What do you turn?',
+        'The half-wave plate: it rotates linear polarisation by twice its angle',
+        ['The quarter-wave plate', 'The PBS', 'The laser'],
+        'A λ/2 plate at angle θ turns a linear polarisation by 2θ.')
+    ],
+    13: [
+      Q('Why can the beam be aligned at the centre RF frequency but walk during a sweep?',
+        'The deflection angle changes with RF frequency; only a cat\'s eye at focus sends every frequency back on the same path',
+        ['Because the AOM heats up', 'Because the RF power changes', 'Because the beam is too large'],
+        'The Bragg angle scales with frequency; with the retro-lens one focal length from the mirror, the return is parallel and on axis for all of them.'),
+      Q('The double-pass power drops at both ends of the sweep. What is the likely cause?',
+        'The Bragg condition is met only at the centre frequency, and the return pointing walks at the ends',
+        ['The laser power drops', 'The fiber is damaged', 'The PBS leaks'],
+        'Efficiency follows a sinc² of the Bragg mismatch, which grows away from the centre.'),
+      Q('What frequency shift does the double-passed beam carry?',
+        'Twice the RF frequency',
+        ['The RF frequency', 'Zero', 'Half the RF frequency'],
+        'Each pass in the first order adds the RF frequency.')
+    ]
+  };
+})(globalThis);

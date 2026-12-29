@@ -1,0 +1,155 @@
+{
+ "name": "OpticEZ",
+ "version": "0.9.0",
+ "versions": {
+  "app": "0.9.0",
+  "physics": "3",
+  "scoring": "2",
+  "levels": "2"
+ },
+ "output": {
+  "file": "dist/AlignmentTrainer.html",
+  "bytes": 1406218,
+  "sha256": "cbc69819fde3d06f215a2728610f975b4c239e6006628e69527b72336e3e3e11"
+ },
+ "build": "python tools/build.py (Python standard library only); verify with python tools/verify_build.py",
+ "dependencies": {
+  "three.js": "r188 (src/vendor/three.min.js, bundled, MIT)",
+  "3D parts": "generated at start-up by src/ui/hardware.js and src/ui/optomech.js (no model files)",
+  "tests": "Python 3 with NumPy, SciPy and PyYAML; Chrome or Edge; Node.js only to run the scripts of tools/validation on their own"
+ },
+ "inputs": [
+  {
+   "file": "src/vendor/three.min.js",
+   "sha256": "3ab8056c95aab5c781f2f5bf0f414caf5f9662e60e603d49d6e46d597428dba8"
+  },
+  {
+   "file": "src/engine/optics.js",
+   "sha256": "e714cdbdca3274dfc1a1b659796a2d8b0a0261251a5f4dc3b9828e43316aeb66"
+  },
+  {
+   "file": "src/engine/rng.js",
+   "sha256": "c1f209d7f1d52a9dbf3452b94aa0f9deccfdfdb207ca60a878d8ec886a5097d9"
+  },
+  {
+   "file": "src/engine/config.js",
+   "sha256": "3b9006fa9028b91f4b61f4c41da7b00d025ecc4d08e0b85ec422a2dda33816f8"
+  },
+  {
+   "file": "src/engine/par_table.js",
+   "sha256": "abd8519435c563c22913fc4a4214c7f7207afe25b2ae6416befb325f838b2c3d"
+  },
+  {
+   "file": "src/engine/score.js",
+   "sha256": "6d4d7ea4efa7b7ec0e6bd00203290b19d2ceb31cf168f483afce44dfab546027"
+  },
+  {
+   "file": "src/engine/expert.js",
+   "sha256": "fcb5ae154b15c70e8505cfbff374bb54f150c42487e504a0ef28d3225d1e2dd8"
+  },
+  {
+   "file": "src/engine/observer.js",
+   "sha256": "c93d17d806269efec845d50f78661afe92a76bbd6c718b24aa481ef39a3ddefe"
+  },
+  {
+   "file": "src/engine/bench.js",
+   "sha256": "2f8faff04ea298eded9f2ba82633406711e6bf894bbc0a0f80136be2d92f55c9"
+  },
+  {
+   "file": "src/engine/lens.js",
+   "sha256": "335acfb476f069717d4f738efeb666c3c745d080cd7841d4ed8aef4a8112504e"
+  },
+  {
+   "file": "src/engine/relay.js",
+   "sha256": "57c450449e67b55a6cc4aad7edc35f6f55b67e3d4ab4f80d4d67cf8b811883f1"
+  },
+  {
+   "file": "src/engine/hard.js",
+   "sha256": "e15206319e30368cb06d5ebee760203ede7758dd1fc20267c976700e96a77366"
+  },
+  {
+   "file": "src/engine/extra.js",
+   "sha256": "3476163df21fef0a84025d1f6c54950d3a57e3e82a5df5b8d3d0cd22fcc80aec"
+  },
+  {
+   "file": "src/engine/more.js",
+   "sha256": "ed772eaa7555590b51c1ea2055cd8500b19ab9c9c7253d0422939adc46399f8e"
+  },
+  {
+   "file": "src/engine/coach.js",
+   "sha256": "64a97f84ab6aaf8ec9d2a1daa25fd16fbc7d8eb8fefe41b60d56ce7aff675159"
+  },
+  {
+   "file": "src/engine/explain.js",
+   "sha256": "0cb207a8c0e6b7ead844ef52dd43aeefac1e57d8f66e13a0e276a8367f9049a7"
+  },
+  {
+   "file": "src/ui/owner_settings.js",
+   "sha256": "3d882323ba627579076b41430ef130c240a4901b7a2d61296d0d3ff16ca00eaa"
+  },
+  {
+   "file": "src/ui/strings.js",
+   "sha256": "0500dafe548af906dd4ee2444d9e7798fbb2a0edb70801e84556db9f4386526f"
+  },
+  {
+   "file": "src/ui/strings_feedback.js",
+   "sha256": "311ce043bac525d0385a7934fa33f5ef5589981aa6b791413bb50279c8694395"
+  },
+  {
+   "file": "src/ui/questions.js",
+   "sha256": "e145824f0fbfbad2aea4c91c390c30aeec7e4ff40005ef52df940a0324f9aab3"
+  },
+  {
+   "file": "src/ui/beam.js",
+   "sha256": "dffca84130610f68b562bad83987a693fa02baaa71d3bf982c0f0d5dfd777a39"
+  },
+  {
+   "file": "src/ui/hardware.js",
+   "sha256": "3d1309b15044f4059d74dfe2487d593b02d3d756a436077686b5cb2a09d68445"
+  },
+  {
+   "file": "src/ui/optomech.js",
+   "sha256": "253e69be29de1b9d820222eefd60e79f5c083c3758b9fd7294cb5aedd23fc852"
+  },
+  {
+   "file": "src/ui/scene.js",
+   "sha256": "5abd2cc69858e6c0af7b4fb9dc49ecbed9e7e0cb1c83e2ddf4a7675eb8a15682"
+  },
+  {
+   "file": "src/ui/instruments.js",
+   "sha256": "2063963541aa831487e7fe30c0c1de2f4e93b479e537727f49d77c7856e95fd3"
+  },
+  {
+   "file": "src/ui/app.js",
+   "sha256": "fe235c4c47df50b9cb8581b7282255c3ef167efe5b11fa6c2d5f341890764960"
+  },
+  {
+   "file": "src/ui/layout.js",
+   "sha256": "99dad7c246de471295364a80dc9a28a25e60898754efc2ea919dfafc0dbc2efe"
+  },
+  {
+   "file": "src/ui/feedback.js",
+   "sha256": "21ad70532981f0c1207f986631099151234b966f3fc55ae835e6e292ddb26e8f"
+  },
+  {
+   "file": "src/ui/about.js",
+   "sha256": "a7a0499132433636a685f2cfb2c59ffc57e28ac9d47e59aa3121cb1cff2fb6ab"
+  },
+  {
+   "file": "src/ui/index.html",
+   "sha256": "3ed8d451c1e3c6b8fcf0a9de0b2c773101b00bb6e946843684f8420689db5dac"
+  },
+  {
+   "file": "src/ui/style.css",
+   "sha256": "2590b318325cdde8e83ed1c8ecbb3d921bba8eb7381d46af323dc76bc8ede888"
+  },
+  {
+   "file": "src/vendor/three-LICENSE.txt",
+   "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  {
+   "file": "LICENSE",
+   "sha256": "72a97fc9f4237b175eb06bafeaa240d4eff016b59a3d4d03eff839e3d465da78"
+  }
+ ]
+}

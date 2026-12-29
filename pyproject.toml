@@ -1,0 +1,49 @@
+# The Python package "OpticEZ": a small launcher around the standalone page. How it is made: tools/build_python.py.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "OpticEZ"
+dynamic = ["version"]
+description = "Interactive, physics-based optical alignment laboratory: thirteen experiments in your web browser, offline."
+readme = "python/README_PYPI.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "src/vendor/three-LICENSE.txt"]
+authors = [{ name = "MR-AMJAD" }]
+keywords = ["optics", "laser", "alignment", "optomechanics", "simulation", "education", "gaussian-beam", "interferometer"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Web Environment",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: JavaScript",
+  "Topic :: Education",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/MR-AMJAD/OpticEZ"
+Documentation = "https://github.com/MR-AMJAD/OpticEZ#readme"
+Source = "https://github.com/MR-AMJAD/OpticEZ"
+Issues = "https://github.com/MR-AMJAD/OpticEZ/issues"
+Changelog = "https://github.com/MR-AMJAD/OpticEZ/blob/main/CHANGELOG.md"
+Download = "https://github.com/MR-AMJAD/OpticEZ/releases"
+
+[project.scripts]
+opticez = "opticez.cli:main"
+
+[tool.hatch.version]
+path = "python/opticez/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/opticez"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+only-include = ["python", "LICENSE", "THIRD_PARTY_NOTICES.md", "src/vendor/three-LICENSE.txt", "CITATION.cff", "pyproject.toml"]

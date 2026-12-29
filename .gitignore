@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Test output
+tests/screenshots/
+tests/screenshots_before_*/
+tests/pc_run_results.txt
+tests/last_run*.json
+
+# Private review package, not published
+docs/review/
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Per-run test logs
+tests/logs/
+
+# Python package builds (made with python -m build --outdir pydist)
+pydist/
+build/
+*.egg-info/

@@ -1,0 +1,24 @@
+name: Feature suggestion
+description: Something that would make OpticEZ better for learning or teaching alignment.
+title: "[Idea] "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **GitHub issues may be publicly visible. Review your report before posting.** On a public project anyone can read what you write here, and your GitHub account name is shown with it. Leave out names, e-mail addresses, file paths and anything else you do not want to be public. Report security problems privately instead (see SECURITY.md).
+
+        OpticEZ can prepare this report for you: open **Feedback** in the app, fill in the form, check the preview and choose **Copy**, then paste it below.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should OpticEZ do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help with?
+  - type: markdown
+    attributes:
+      value: The 1.0 series keeps its thirteen experiments; ideas for new experiments are collected for later versions.

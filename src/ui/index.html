@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--HEADER-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpticEZ: optical alignment made easier to learn</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+  <span id="brand" title="OpticEZ: optical alignment made easier to learn">Optic<b>EZ</b></span>
+  <button id="expBtn" aria-haspopup="dialog"><span class="lab" data-x="experiment"></span><span id="expName"></span></button>
+  <select id="levelSel" hidden aria-hidden="true" tabindex="-1"></select>
+  <div class="seg" id="difficulty" role="group"><button data-d="guided" data-t="guided"></button><button data-d="bench" data-t="bench"></button><button data-d="hard" data-t="hard"></button><button data-d="assess" data-t="assess"></button></div>
+  <span class="grow"></span>
+  <span class="stat"><small data-x="moves"></small><span id="moves" class="num"></span></span>
+  <span class="stat"><small data-x="time"></small><span id="clock" class="num"></span></span>
+  <label class="seed"><span data-t="startLabel"></span> <input id="seedIn" class="num" type="number" min="1" max="99999" step="1"></label>
+  <button id="again" data-t="restart"></button><button id="newStart" data-t="newStart"></button>
+  <button id="explainBtn" data-t="explain"></button><button id="progressBtn" data-t="progress"></button>
+  <button id="feedbackBtn" data-feedback></button><button id="aboutBtn" data-about>i</button>
+</header>
+<div id="stickyRead" class="num" aria-hidden="true"></div>
+<div id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+  <div class="bannerTop"><h2 id="quizTitle"></h2><span id="quizCount" class="quiet small"></span></div>
+  <p id="quizQ"></p><div id="quizChoices"></div><p id="quizWhy" class="small" aria-live="polite"></p>
+  <div class="bannerButtons"><button id="quizNext" class="primary" hidden></button></div>
+</div>
+<div id="banner" hidden role="status" aria-live="polite" aria-labelledby="bannerTitle">
+  <div class="bannerTop"><h2 id="bannerTitle"></h2><span id="bannerStars" role="img"></span></div>
+  <p id="bannerLine" class="num"></p>
+  <div id="bannerScore"></div>
+  <p id="bannerRule" class="quiet small"></p>
+  <div class="bannerButtons"><button id="bannerNext" class="primary"></button><button id="bannerAgain"></button><button id="bannerExplain"></button><button id="bannerProgress"></button><button id="bannerClose"></button></div>
+  <button id="bannerFeedback" class="linkBtn" data-feedback="questionnaire"></button>
+</div>
+<main>
+  <section id="benchPanel" aria-labelledby="benchTitle">
+    <div class="panelHead"><h2 id="benchTitle"></h2><span id="objective" class="quiet"></span><span class="grow"></span>
+      <div class="seg" id="viewSeg" role="group"><button data-v="3d" data-t="view3d"></button><button data-v="top" data-t="viewTop"></button></div>
+      <details id="viewOpts"><summary data-x="display"></summary><div class="pop">
+        <label><span data-x="quality"></span><select id="optQ"></select></label>
+        <label><span data-x="air"></span><select id="optAir"></select></label>
+        <label class="ck"><input type="checkbox" id="optMag"> <span data-x="magnify"></span></label>
+        <label class="ck"><input type="checkbox" id="optCut"> <span data-x="cutaway"></span></label>
+        <label class="ck"><input type="checkbox" id="optLab" checked> <span data-x="labels"></span></label></div></details>
+      <button id="fullBtn" data-x="fullscreen"></button></div>
+    <div id="stageBox">
+      <div id="view3dWrap">
+        <canvas id="view3d" role="img" aria-label="3D view of the bench; drag to turn, wheel to zoom. The instruments beside it carry the readings."></canvas>
+        <div id="cams" role="group" aria-label="Camera"><button data-c="overview"></button><button data-c="top"></button><button data-c="side"></button><select id="viewFocus" aria-label="Close-up"></select><button id="resetView" data-t="resetView"></button></div>
+        <div id="badges"><span id="magBadge" hidden></span><span id="airBadge" hidden></span><span id="cutBadge" hidden></span></div>
+        <div id="partChip" hidden role="status"></div>
+        <p class="help3d" data-t="help3d"></p></div>
+      <svg id="benchView" viewBox="0 0 830 256"></svg>
+    </div>
+    <p id="no3dNote" class="quiet small" role="note" hidden></p>
+    <div id="note" aria-live="polite"><p id="noteText"></p><button id="hint" data-t="hint"></button></div>
+  </section>
+  <section id="knobPanel" aria-labelledby="knobTitle"><div class="panelHead"><h2 id="knobTitle" data-x="adjust"></h2><span class="quiet small" id="knobNote"></span><span class="grow"></span>
+      <span class="quiet small" data-x="step"></span><div class="seg" id="stepSeg" role="group"></div></div>
+    <div id="knobs"></div><p class="quiet small keys" data-t="keys"></p></section>
+  <div id="side">
+    <section id="irisPanel" aria-labelledby="irisTitle">
+      <div class="panelHead"><h2 id="irisTitle"></h2><span class="grow"></span><button id="enlargeBtn" aria-pressed="false"></button><details class="instInfoBox"><summary data-t="instInfoTitle"></summary><p id="instInfo" class="pop"></p></details></div>
+      <div class="pair">
+        <figure><canvas width="1" height="1" id="iris0" role="img"></canvas><figcaption><span id="irisName0"></span><button data-zoom="0"></button></figcaption><p id="off0" class="num"></p></figure>
+        <figure id="fig1"><canvas width="1" height="1" id="iris1" role="img"></canvas><figcaption><span id="irisName1"></span><button data-zoom="1"></button></figcaption><label id="focusBox" class="focus" hidden><span id="focusText"></span><input type="range" id="focusPos" min="-15" max="15" step="1" value="0"></label><p id="off1" class="num"></p></figure>
+        <div id="railBox" hidden><h2 data-rt="title"></h2><p id="railAt" class="railAt num"></p><input id="railPos" type="range" min="100" max="1300" step="5">
+          <div class="row2"><button id="railNear" data-rt="near"></button><button id="railFar" data-rt="far"></button></div><p class="quiet small" data-rt="note"></p></div>
+      </div>
+    </section>
+    <section id="meterBox"><div class="panelHead"><h2 data-t="powerTitle"></h2><span class="grow"></span><div class="seg" id="traceScale" role="group"><button data-s="log">log</button><button data-s="lin">lin</button></div></div>
+      <div class="lcd"><div class="lcdTop"><div id="power" class="num"></div><p id="meterInfo" class="quiet"></p></div><canvas id="trace" role="img" aria-label="The reading over the last 30 seconds"></canvas></div>
+      <div id="bar"><i></i></div><div class="scale num"><span>0</span><span id="scaleMid"></span><span id="scaleTop"></span></div></section>
+    <section id="laserPanel"><h2 data-x="laser"></h2><div class="row3"><div class="seg" id="laser" role="group"><span class="segLabel" data-t="laserLabel" hidden></span><button data-p="low" data-t="low"></button><button data-p="full" data-t="full"></button></div>
+      <button id="block" aria-pressed="false"></button><button id="setupBtn" data-t="setup"></button></div></section>
+    <section id="lowPanel"><div class="cardBox"><canvas width="1" height="1" id="card" role="img" aria-label="The card: what the beam looks like where the card is placed"></canvas>
+      <div><h2 data-t="cardTitle"></h2><button id="cardToggle"></button><input id="cardPos" type="range" min="20" max="1580" step="5"><p id="cardText" class="quiet small"></p></div></div></section>
+  </div>
+</main>
+<div id="expDlg" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="expTitle"><div class="sheet">
+  <div class="exHead"><h2 id="expTitle" data-x="experiments"></h2><span><button id="expAbout" data-about></button> <button id="expFeedback" data-feedback></button> <button id="expClose" data-x="close"></button></span></div><div id="expGrid"></div></div></div>
+<div id="setup" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+  <div class="sheet setupSheet">
+    <div class="exHead"><h2 id="setupTitle"></h2><button id="setupClose"></button></div>
+    <div id="setupForm" class="setupForm"></div>
+    <p id="setupFacts" class="small"></p>
+    <p id="setupHole" class="small quiet"></p>
+    <p id="setupNote" class="small quiet"></p>
+    <div class="setupButtons"><button id="setupDefaults"></button><button id="setupApply" class="primary"></button></div>
+  </div>
+</div>
+<div id="progress" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="progTitle">
+  <div class="sheet progSheet">
+    <div class="exHead"><h2 id="progTitle"></h2><span><button id="progAbout" data-about></button> <button id="progFeedback" data-feedback></button> <button id="progClose"></button></span></div>
+    <p id="progIntro" class="small quiet"></p>
+    <p id="progTotal" class="num"></p>
+    <table id="progTable" class="progTable"></table>
+    <div class="progCols">
+      <section>
+        <h3 id="progExportTitle"></h3>
+        <label class="progName"><span id="progNameLabel"></span><input id="progName" type="text" maxlength="60" autocomplete="name"></label>
+        <div class="progFilters small">
+          <label><span id="progWhoLabel"></span> <select id="progWho"></select></label>
+          <label><span id="progLvLabel"></span> <select id="progLv"></select></label>
+          <label><span id="progDfLabel"></span> <select id="progDf"></select></label>
+          <label><span id="progFromLabel"></span> <input id="progFrom" type="date"></label>
+          <label class="progCheck"><input id="progExam" type="checkbox"> <span id="progExamLabel"></span></label>
+        </div>
+        <button id="progExport" class="primary"></button> <button id="progReport"></button>
+        <p id="progExportHelp" class="small quiet"></p>
+        <p id="progExportNote" class="small" aria-live="polite"></p>
+        <details class="licences small"><summary id="licSummary">About OpticEZ and licences</summary><pre id="licText"><!--LICENCES--></pre></details>
+      </section>
+      <section>
+        <h3 id="progSettingsTitle"></h3>
+        <label class="progCheck"><input id="progSound" type="checkbox"> <span id="progSoundLabel"></span></label>
+        <label class="progCheck"><input id="progBeam" type="checkbox"> <span id="progBeamLabel"></span></label>
+        <label id="progLangBox" class="progName"><span id="progLangLabel"></span><select id="progLang"></select></label>
+        <p id="progLangNote" class="small quiet"></p>
+      </section>
+      <section>
+        <h3 id="progKeysTitle"></h3>
+        <dl id="progKeys" class="progKeys small"></dl>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="report" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="repTitle">
+  <div class="sheet">
+    <div class="exHead"><h2 id="repTitle"></h2><span><button id="repPrint"></button> <button id="repClose"></button></span></div>
+    <div id="repBody"></div>
+  </div>
+</div>
+<div id="explain" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="exTitle">
+  <div class="sheet">
+    <div class="exHead"><h2 id="exTitle"></h2><button id="exClose"></button></div>
+    <p id="exScore"></p>
+    <p id="exMoves" class="quiet"></p>
+    <div class="exGrid">
+      <section class="exPlots">
+        <h3 id="exPlotTitle"></h3>
+        <div class="legend" id="exLegend"></div>
+        <div class="multiples">
+          <figure><figcaption id="exYouCap"></figcaption><canvas id="plotYou" role="img"></canvas></figure>
+          <figure><figcaption id="exProCap"></figcaption><canvas id="plotPro" role="img"></canvas></figure>
+        </div>
+      </section>
+      <section class="exStep">
+        <label for="exSlider" id="exStepLabel"></label>
+        <input type="range" id="exSlider" min="0" step="1">
+        <p id="exStepNow" class="num"></p>
+        <div class="exFaces">
+          <figure><figcaption id="exC00"></figcaption><canvas id="exF00" role="img"></canvas></figure><figure><figcaption id="exC01"></figcaption><canvas id="exF01" role="img"></canvas></figure><figure><figcaption id="exC10"></figcaption><canvas id="exF10" role="img"></canvas></figure><figure><figcaption id="exC11"></figcaption><canvas id="exF11" role="img"></canvas></figure>
+        </div>
+        <p id="exRead0" class="num small"></p><p id="exRead1" class="num small"></p>
+      </section>
+      <section class="exNotes"><h3 id="exNotesTitle"></h3><ol id="exNotes"></ol></section>
+      <details class="exPhysics"><summary id="exPhysicsTitle"></summary><div id="exPhysics"></div></details>
+      <section id="exMore" class="small"></section>
+    </div>
+  </div>
+</div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

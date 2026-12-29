@@ -1,0 +1,66 @@
+name: Scientific or physics error
+description: An instrument, reading or beam behaves differently from real optics.
+title: "[Physics] "
+labels: ["scientific error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **GitHub issues may be publicly visible. Review your report before posting.** On a public project anyone can read what you write here, and your GitHub account name is shown with it. Leave out names, e-mail addresses, file paths and anything else you do not want to be public. Report security problems privately instead (see SECURITY.md).
+
+        OpticEZ can prepare this report for you: open **Feedback** in the app, fill in the form, check the preview and choose **Copy**, then paste it below.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Experiment
+      options:
+        - "Level 1: Two-pinhole beam walk"
+        - "Level 2: Height and levelling"
+        - "Level 3: Lens centring and tilt"
+        - "Level 4: Telescope collimation"
+        - "Level 5: 4f relay"
+        - "Level 6: Objective aperture"
+        - "Level 7: Fiber coupling"
+        - "Level 8: Michelson interferometer"
+        - "Level 9: Mach-Zehnder"
+        - "Level 10: Spatial filter"
+        - "Level 11: Fabry-Perot cavity"
+        - "Level 12: Waveplates and PBS"
+        - "Level 13: AOM double pass"
+        - "Not about one experiment"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      description: Shown in About the physics and in every report, for example 0.9.0.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected physical behavior
+      description: What physics leads you to expect, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Conditions (optional)
+      description: Difficulty, laser power, optics chosen, what you changed before you saw it.
+  - type: input
+    id: reference
+    attributes:
+      label: Scientific reference (optional)
+  - type: textarea
+    id: report
+    attributes:
+      label: Report from the app (optional)
+      description: Paste the copied report here. A screenshot or the JSON file can be attached by dragging it into this box.
