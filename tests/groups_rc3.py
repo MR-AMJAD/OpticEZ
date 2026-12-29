@@ -107,7 +107,7 @@ def test34(c):
         if(kind==='wasteful')for(let i=0;i<8;i++)b.turn(b.KNOBS[i%2],i%4<2?.7:-.7,'w'+i);
         if(kind==='hinted')b.hint('knob');
         for(let k=0;k<3&&!b.state().done;k++){AT.expert.play(b,'right',400);for(let i=0;i<(b.cfg.hold+1)/b.cfg.dt&&!b.state().done;i++)b.tick();}
-        AT.app.render();n+=b.state().done;await wait();}
+        AT.app.render();n+=b.state().done;console.debug('scoring trial complete',lv,df,s,kind);await wait();}
       return n})()""")
     text = c.run("AT.app.exportCsv().text")
     want = c.run("""JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)&&v[0]&&v[0].parts}catch(e){return false}})))
