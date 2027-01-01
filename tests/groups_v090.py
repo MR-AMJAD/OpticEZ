@@ -29,14 +29,14 @@ def test59(c):
     init = re.search(r'^__version__ = "([^"]+)"$', text("python/opticez/__init__.py"), re.M).group(1)
     got = {"page": c.run("AT.VERSION.app"), "manifest": man["version"], "package": init, "package data": info["version"], "CITATION.cff": re.search(r'^version: "([^"]+)"', text("CITATION.cff"), re.M).group(1),
            "CHANGELOG.md, newest entry": re.search(r"^## (\S+)", text("CHANGELOG.md"), re.M).group(1), "RELEASE_NOTES.md": (re.search(r"^# OpticEZ v?([\w.-]+)", text("RELEASE_NOTES.md"), re.M) or [0, "?"])[1]}
-    check("the page, the manifest, the Python package, CITATION.cff, CHANGELOG.md and RELEASE_NOTES.md all say 0.9.0", set(got.values()) == {"0.9.0"} == {VERSION}, json.dumps(got))
+    check("the page, the manifest, the Python package, CITATION.cff, CHANGELOG.md and RELEASE_NOTES.md all say 0.9.1", set(got.values()) == {"0.9.1"} == {VERSION}, json.dumps(got))
     r = c.run("(()=>{AT.app.begin(1,'bench',42);AT.app.render();AT.about.open();const t=document.getElementById('abBody').textContent;AT.about.close();return t})()")
-    check("'About the physics' shows OpticEZ 0.9.0 (Public Preview), physics version 3, scoring version 2", "OpticEZ 0.9.0 (Public Preview), physics version 3, scoring version 2." in r)
+    check("'About the physics' shows OpticEZ 0.9.1 (Public Preview), physics version 3, scoring version 2", "OpticEZ 0.9.1 (Public Preview), physics version 3, scoring version 2." in r)
     t = text("CHANGELOG.md")
     check("the changelog says that 1.0.0-rc.x was internal numbering and that 0.9.0 begins the public series, and keeps the rc entries", re.search(r"internal development", t) and all(f"## 1.0.0-rc.{n}" in t for n in ("1", "2", "3", "4", "5", "6", "6.1")))
     # Engine.
     ref = dict(reversed(l.split(None, 1)) for l in text("tests/reference/engine_rc6_1_sha256.txt").splitlines() if l.strip())
-    now = {f.name: hashlib.sha256(f.read_bytes().replace(b"app: '0.9.0'", b"app: '1.0.0-rc.6.1'") if f.name == "config.js" else f.read_bytes()).hexdigest() for f in (ROOT / "src" / "engine").glob("*.js")}
+    now = {f.name: hashlib.sha256(f.read_bytes().replace(b"app: '0.9.1'", b"app: '1.0.0-rc.6.1'") if f.name == "config.js" else f.read_bytes()).hexdigest() for f in (ROOT / "src" / "engine").glob("*.js")}
     check(f"engine: all {len(ref)} files byte for byte as in 1.0.0-rc.6.1, apart from the version text in config.js", now == ref and len(ref) == 15, str([k for k in ref if now.get(k) != ref[k]]))
     # Results and settings that 1.0.0-rc.6.1 really saved (7 finished attempts of two trainees, tests/reference/results_rc6_1.json).
     kept = json.loads(text("tests/reference/results_rc6_1.json"))["storage"]
@@ -53,7 +53,7 @@ def test59(c):
         check("the trainee's name and both trainees of the filter are kept", r["name"] == kept["opticez.name"] and set(r["who"]) == {"*", "Trainee A", "Trainee B"}, str(r["who"]))
         check("the CSV export has all of them, each with the version it was made with", r["count"] == len(old) == 7 and r["csv"].count("1.0.0-rc.6.1") == 7)
         new = r["all"][-1]; same = next(x for x in old if (x["level"], x["difficulty"], x["seed"]) == (1, "bench", 7))
-        check("a new attempt is added behind them, unchanged ones before it; the same start played the same way gets the same score, moves, par and stars", r["all"][:7] == old and len(r["all"]) == 8 and new["versions"] == {"app": "0.9.0", "physics": 3, "scoring": 2, "levels": 2} and all(new[k] == same[k] for k in ("score", "max", "moves", "par", "stars", "parts", "version")), json.dumps({k: (new[k], same[k]) for k in ("score", "moves", "par", "stars")}))
+        check("a new attempt is added behind them, unchanged ones before it; the same start played the same way gets the same score, moves, par and stars", r["all"][:7] == old and len(r["all"]) == 8 and new["versions"] == {"app": "0.9.1", "physics": 3, "scoring": 2, "levels": 2} and all(new[k] == same[k] for k in ("score", "max", "moves", "par", "stars", "parts", "version")), json.dumps({k: (new[k], same[k]) for k in ("score", "moves", "par", "stars")}))
     finally:
         c.run(f"localStorage.clear();for(const [k,v] of Object.entries({json.dumps(was)}))localStorage.setItem(k,v);1")
         c.open(PAGE); c.run(text("tests/expert.js")); groups_rc6.setup(c)
@@ -68,11 +68,11 @@ def test59(c):
     tmp = Path(tempfile.mkdtemp(prefix="opticez launcher ")); home = tmp / "Größe Ω 光 folder"; b = None
     try:
         v, l = launch(["--version"], home), launch(["--list"], home)
-        check("--version says OpticEZ 0.9.0; --list shows the 13 names that the page itself shows", v.stdout.strip() == "OpticEZ 0.9.0" and l.stdout.splitlines() == names and len(names) == 13 and not home.exists(), l.stdout + l.stderr)
+        check("--version says OpticEZ 0.9.1; --list shows the 13 names that the page itself shows", v.stdout.strip() == "OpticEZ 0.9.1" and l.stdout.splitlines() == names and len(names) == 13 and not home.exists(), l.stdout + l.stderr)
         r = launch(["--no-open"], home); put = home / "OpticEZ.html"
         check("--no-open puts the page into a folder with spaces and letters outside ASCII, and shows path and address", r.returncode == 0 and r.stdout.splitlines() == [str(put), put.as_uri()] and put.read_bytes() == PAGE.read_bytes() and {p.name for p in home.iterdir()} == {"OpticEZ.html", "OpticEZ.install.json"}, r.stdout + r.stderr)
         stamp = put.stat().st_mtime_ns; launch(["--no-open"], home)
-        rec = home / "OpticEZ.install.json"; older = PAGE.read_bytes().replace(b"OpticEZ 0.9.0:", b"OpticEZ 0.8.0:", 1)
+        rec = home / "OpticEZ.install.json"; older = PAGE.read_bytes().replace(b"OpticEZ 0.9.1:", b"OpticEZ 0.8.0:", 1)
         if put.stat().st_mtime_ns == stamp:  # as an earlier version of the launcher would have left it: its page, and the hash of it
             put.write_bytes(older); rec.write_text(rec.read_text(encoding="utf-8").replace(sha, hashlib.sha256(older).hexdigest()), encoding="utf-8")
         r = launch(["--no-open"], home)
@@ -84,7 +84,7 @@ def test59(c):
         b.call("Network.emulateNetworkConditions", offline=True, latency=0, downloadThroughput=0, uploadThroughput=0)
         b.open(put)
         r = b.run("(()=>{const A=AT.app;A.begin(8,'bench',5);AT.expert.play(A.bench,'right',400);for(let i=0;i<4000&&!A.bench.state().done;i++)A.bench.tick();A.render();return [AT.VERSION.app,A.bench.state().done,JSON.parse(localStorage.getItem('alignmentTrainer.results')).length]})()")
-        check("the page the launcher put there runs offline: Level 8 played to the finish and kept, no request, no console error", r == ["0.9.0", True, 1] and not b.requests and not b.errors, json.dumps([r, b.requests[:2], b.errors[:2]]))
+        check("the page the launcher put there runs offline: Level 8 played to the finish and kept, no request, no console error", r == ["0.9.1", True, 1] and not b.requests and not b.errors, json.dumps([r, b.requests[:2], b.errors[:2]]))
     finally:
         if b is not None:
             b.close()

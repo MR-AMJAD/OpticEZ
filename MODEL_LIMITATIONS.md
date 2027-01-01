@@ -1,6 +1,6 @@
 # OpticEZ model limitations
 
-> **Status of this release: OpticEZ 0.9.0, Public Preview**, the first public version.
+> **Status of this release: OpticEZ 0.9.1, Public Preview**.
 > OpticEZ is an educational optical alignment simulator. It uses documented physical models and
 > approximations, and its numerical calculations have been checked against independent references. It has not yet
 > been experimentally compared with a complete physical optical bench, and human learning effectiveness has not yet

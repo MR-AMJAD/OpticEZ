@@ -11,7 +11,8 @@
    A report is made only when no picture is being read, and what the preview shows is what every export of it holds. */
 (function (root) {
   'use strict';
-  const AT = root.AT, A = AT.app, T = AT.T, F = T.fb, $ = id => document.getElementById(id);
+  const AT = root.AT, A = AT.app, T = AT.T, $ = id => document.getElementById(id);
+  let F = T.fb;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const KINDS = Object.keys(F.cats), MAX = 4000;
   // The form behind each kind: [field, needed]. Fields not in this list do not exist.
@@ -324,7 +325,13 @@
   });
   AT.trapFocus(box, close);
   $('fbClose').onclick = close;
-  document.querySelectorAll('[data-feedback]').forEach(b => { b.textContent = b.dataset.feedback === 'questionnaire' ? F.bannerLink : F.button; b.title = F.buttonHelp; b.onclick = () => open(b.dataset.feedback || null, b); });
+  function refreshLabels() {
+    F = T.fb;
+    $('fbClose').textContent = F.close;
+    document.querySelectorAll('[data-feedback]').forEach(b => { b.textContent = b.dataset.feedback === 'questionnaire' ? F.bannerLink : F.button; b.title = F.buttonHelp; b.onclick = () => open(b.dataset.feedback || null, b); });
+  }
+  refreshLabels();
+  root.addEventListener('opticez-language', refreshLabels);
   // For the tests: the same functions the buttons use.
   AT.feedback = { open, close, get state() { return S; }, build, kept, fid, json, csv, markdown, scan, clean, repository, issueUrl, FORMS, KINDS, PARTS };
 })(globalThis);

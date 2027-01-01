@@ -1,8 +1,8 @@
 {
  "name": "OpticEZ",
- "version": "0.9.0",
- "html_sha256": "da922d096d44c332f41c83f41c67aff95d8a2911de0a7fcbf2c6ddd836f12c80",
- "html_bytes": 1406310,
+ "version": "0.9.1",
+ "html_sha256": "cd9357aaddcb84fb239cc3698d40e7d7d13c16e9f4abac5af8614c69e7d55e0e",
+ "html_bytes": 2898815,
  "experiments": [
   "Level 1: Two-pinhole beam walk",
   "Level 2: Height and levelling",

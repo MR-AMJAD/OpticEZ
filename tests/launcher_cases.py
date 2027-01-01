@@ -45,7 +45,7 @@ def run_cases(run, command, py, page, work, check, na):
     module = [py, "-m", "opticez"]
     run_main = "\nimport sys\nfrom opticez.cli import main\nsys.exit(main([]))"
     code = lambda src, h: run([py, "-c", src], h, **browser(h))
-    old = page.replace(b"OpticEZ 0.9.0:", b"OpticEZ 0.8.9:", 1)  # stands for a page of an earlier version
+    old = page.replace(b"OpticEZ 0.9.1:", b"OpticEZ 0.8.9:", 1)  # stands for a page of an earlier version
     assert old != page
     record = lambda *h: (json.dumps({"format": "opticez-install/1", "file": PAGE, "sha256": list(h)}, indent=1) + "\n").encode()
     left = lambda h: [x for x in tree(h) if ".opticez-" in x]
@@ -100,7 +100,7 @@ def run_cases(run, command, py, page, work, check, na):
     r = json.loads((h / RECORD).read_bytes()); check("03 the record keeps the earlier entries and adds the new one", r["sha256"] == ["0" * 64, sha(old), sha(page)], str(r)[:200])
     # 4 to 9: files that are not an unchanged page.
     refused("04 an unrelated HTML file", make("unrelated", b"<html>my notes</html>"))
-    refused("05 an unrelated file with a comment like that of OpticEZ (the reviewer's 46 bytes)", make("comment", b"<!-- OpticEZ 0.9.0: personal notes -->my notes"))
+    refused("05 an unrelated file with a comment like that of OpticEZ (the reviewer's 46 bytes)", make("comment", b"<!-- OpticEZ 0.9.1: personal notes -->my notes"))
     refused("06 this version's page with something of the user's added at the end", make("added", page + b"<!-- user edits -->"))
     refused("06 the same beside a valid record", make("added, record", page + b"<!-- user edits -->", record(sha(page))))
     refused("07 this version's page changed inside, same length", make("inside", page.replace(b"optical alignment", b"OPTICAL alignment", 1), record(sha(page))))

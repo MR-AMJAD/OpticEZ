@@ -1,0 +1,465 @@
+{
+ "html": "AlignmentTrainer.html",
+ "html_sha256": "cd9357aaddcb84fb239cc3698d40e7d7d13c16e9f4abac5af8614c69e7d55e0e",
+ "mode": "gpu",
+ "gpu": true,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "repeats": 1,
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.9",
+ "date": "2027-01-01 01:33:17 UTC",
+ "competing_load": "none started by this script; other programs on the machine were not controlled",
+ "browser_stalls": [],
+ "runs": {
+  "L7 high": {
+   "level": 7,
+   "quality": "high",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 4265.9,
+     "p95": 4265.9,
+     "max": 4265.9
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 4267.5,
+     "p95": 4267.5,
+     "max": 4267.5
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 1754.9,
+     "p95": 1754.9,
+     "max": 1754.9
+    },
+    "default_models_ms": {
+     "n": 1,
+     "median": 1754.9,
+     "p95": 1754.9,
+     "max": 1754.9
+    },
+    "default_render_submitted_ms": {
+     "n": 1,
+     "median": 4258.9,
+     "p95": 4258.9,
+     "max": 4258.9
+    },
+    "default_render_completed_ms": {
+     "n": 1,
+     "median": 4593,
+     "p95": 4593,
+     "max": 4593
+    },
+    "default_animation_frame_ms": {
+     "n": 1,
+     "median": 4505.3,
+     "p95": 4505.3,
+     "max": 4505.3
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 1754.9,
+     "p95": 1754.9,
+     "max": 1754.9
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 1760.5,
+     "p95": 1760.5,
+     "max": 1760.5
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 4266,
+     "p95": 4266,
+     "max": 4266
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 4323.3,
+     "p95": 4323.3,
+     "max": 4323.3
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 4323.3,
+     "p95": 4323.3,
+     "max": 4323.3
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 1222.2,
+     "p95": 1222.2,
+     "max": 1222.2
+    },
+    "quality_rebuild_ms": {
+     "n": 1,
+     "median": 413.9,
+     "p95": 413.9,
+     "max": 413.9
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 701.9,
+     "p95": 701.9,
+     "max": 701.9
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 2.1,
+     "p95": 3.1,
+     "max": 8.5
+    },
+    "js_submit_ms": {
+     "n": 383,
+     "median": 2.5,
+     "p95": 3.4,
+     "max": 4.7
+    },
+    "gpu_ms": {
+     "n": 378,
+     "median": 7.107,
+     "p95": 23.956,
+     "max": 41.932
+    },
+    "frame_interval_ms": {
+     "n": 382,
+     "median": 16.7,
+     "p95": 33.6,
+     "max": 82.7
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 57.507,
+     "p95": 57.507,
+     "max": 57.507
+    }
+   },
+   "frame_histogram": {
+    "<=17": 295,
+    "17-20": 8,
+    "20-34": 64,
+    ">34": 15
+   },
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1284,
+    571
+   ],
+   "dpr": 1,
+   "scene": {
+    "calls": 192,
+    "triangles": 555372,
+    "geometries": 118,
+    "textures": 13
+   },
+   "errors": [],
+   "notes": []
+  },
+  "L7 low": {
+   "level": 7,
+   "quality": "low",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 1943.2,
+     "p95": 1943.2,
+     "max": 1943.2
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 1944.2,
+     "p95": 1944.2,
+     "max": 1944.2
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 1202,
+     "p95": 1202,
+     "max": 1202
+    },
+    "default_models_ms": {
+     "n": 1,
+     "median": 1202,
+     "p95": 1202,
+     "max": 1202
+    },
+    "default_render_submitted_ms": {
+     "n": 1,
+     "median": 1939.5,
+     "p95": 1939.5,
+     "max": 1939.5
+    },
+    "default_render_completed_ms": {
+     "n": 1,
+     "median": 2047.2,
+     "p95": 2047.2,
+     "max": 2047.2
+    },
+    "default_animation_frame_ms": {
+     "n": 1,
+     "median": 1982.1,
+     "p95": 1982.1,
+     "max": 1982.1
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 1202,
+     "p95": 1202,
+     "max": 1202
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 1204.5,
+     "p95": 1204.5,
+     "max": 1204.5
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 1943.3,
+     "p95": 1943.3,
+     "max": 1943.3
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 1962.3,
+     "p95": 1962.3,
+     "max": 1962.3
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 1962.3,
+     "p95": 1962.3,
+     "max": 1962.3
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 394.7,
+     "p95": 394.7,
+     "max": 394.7
+    },
+    "quality_rebuild_ms": {
+     "n": 1,
+     "median": 106.1,
+     "p95": 106.1,
+     "max": 106.1
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 333,
+     "p95": 333,
+     "max": 333
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 2.2,
+     "p95": 3,
+     "max": 4.1
+    },
+    "js_submit_ms": {
+     "n": 481,
+     "median": 1.4,
+     "p95": 2,
+     "max": 2.6
+    },
+    "gpu_ms": {
+     "n": 480,
+     "median": 2.546,
+     "p95": 5.151,
+     "max": 7.941
+    },
+    "frame_interval_ms": {
+     "n": 480,
+     "median": 16.7,
+     "p95": 16.8,
+     "max": 17.1
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 33.474,
+     "p95": 33.474,
+     "max": 33.474
+    }
+   },
+   "frame_histogram": {
+    "<=17": 479,
+    "17-20": 1,
+    "20-34": 0,
+    ">34": 0
+   },
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1284,
+    571
+   ],
+   "dpr": 1,
+   "scene": {
+    "calls": 111,
+    "triangles": 179756,
+    "geometries": 117,
+    "textures": 8
+   },
+   "errors": [],
+   "notes": []
+  },
+  "L12 high": {
+   "level": 12,
+   "quality": "high",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 3466,
+     "p95": 3466,
+     "max": 3466
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 3466.7,
+     "p95": 3466.7,
+     "max": 3466.7
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 1683.6,
+     "p95": 1683.6,
+     "max": 1683.6
+    },
+    "default_models_ms": {
+     "n": 1,
+     "median": 1683.6,
+     "p95": 1683.6,
+     "max": 1683.6
+    },
+    "default_render_submitted_ms": {
+     "n": 1,
+     "median": 3460.3,
+     "p95": 3460.3,
+     "max": 3460.3
+    },
+    "default_render_completed_ms": {
+     "n": 1,
+     "median": 3720.1,
+     "p95": 3720.1,
+     "max": 3720.1
+    },
+    "default_animation_frame_ms": {
+     "n": 1,
+     "median": 3685.9,
+     "p95": 3685.9,
+     "max": 3685.9
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 1683.6,
+     "p95": 1683.6,
+     "max": 1683.6
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 1687.6,
+     "p95": 1687.6,
+     "max": 1687.6
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 3466.2,
+     "p95": 3466.2,
+     "max": 3466.2
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 3493.9,
+     "p95": 3493.9,
+     "max": 3493.9
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 3493.9,
+     "p95": 3493.9,
+     "max": 3493.9
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 1227.7,
+     "p95": 1227.7,
+     "max": 1227.7
+    },
+    "quality_rebuild_ms": {
+     "n": 1,
+     "median": 429.4,
+     "p95": 429.4,
+     "max": 429.4
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 293.9,
+     "p95": 293.9,
+     "max": 293.9
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 1.1,
+     "p95": 2.2,
+     "max": 2.9
+    },
+    "js_submit_ms": {
+     "n": 477,
+     "median": 3.1,
+     "p95": 4,
+     "max": 5.1
+    },
+    "gpu_ms": {
+     "n": 474,
+     "median": 1.851,
+     "p95": 17.682,
+     "max": 33.166
+    },
+    "frame_interval_ms": {
+     "n": 476,
+     "median": 16.7,
+     "p95": 16.8,
+     "max": 33.4
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 57.507,
+     "p95": 57.507,
+     "max": 57.507
+    }
+   },
+   "frame_histogram": {
+    "<=17": 465,
+    "17-20": 7,
+    "20-34": 4,
+    ">34": 0
+   },
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1284,
+    521
+   ],
+   "dpr": 1,
+   "scene": {
+    "calls": 274,
+    "triangles": 622812,
+    "geometries": 165,
+    "textures": 13
+   },
+   "errors": [],
+   "notes": []
+  }
+ },
+ "definitions": "default start-up figures are Level 1 (OpticEZ always opens there) at the requested quality; requested_experiment_load_ms and quality_rebuild_ms are timed from their own call; no figure measures physical display presentation",
+ "screen": [
+  1920,
+  1080,
+  1920,
+  1080
+ ],
+ "browser": "Edg/159.0.4402.78",
+ "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

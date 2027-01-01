@@ -1,6 +1,12 @@
-# OpticEZ 0.9.0, Public Preview: release notes
+# OpticEZ 0.9.1, Public Preview: release notes
 
-> **Status of this release: OpticEZ 0.9.0, Public Preview**, the first public version.
+Choose English, French, German, Spanish, Simplified Chinese, Japanese, Korean, Persian, Arabic or Urdu in the trainer. Translations are preliminary and await specialist review. Use English to check unfamiliar terminology.
+
+In Level 7 Guided mode, expand the fiber back-reflection panel to compare bare and coated facets with optional isolation. This illustrates optical power returning in the launch mode. It does not predict laser instability. The alignment model, scoring and completion criteria are unchanged.
+
+[Open in your browser](https://mr-amjad.github.io/OpticEZ/) or use the offline version. Visiting the hosted page contacts GitHub. Progress may differ between hosted and local copies.
+
+> **Status of this release: OpticEZ 0.9.1, Public Preview**.
 > OpticEZ is an educational optical alignment simulator. It uses documented physical models and
 > approximations, and its numerical calculations have been checked against independent references. It has not yet
 > been experimentally compared with a complete physical optical bench, and human learning effectiveness has not yet
@@ -20,7 +26,7 @@ the optical model. Four training modes: Guided, Bench, Hard and Exam.
 
 ## Get it
 
-* **One file:** `OpticEZ_0.9.0.html` from https://github.com/MR-AMJAD/OpticEZ/releases, opened in Chrome or Edge. No Python, no installation.
+* **One file:** `OpticEZ_0.9.1.html` from https://github.com/MR-AMJAD/OpticEZ/releases, opened in Chrome or Edge. No Python, no installation.
 * **With Python:** `pip install OpticEZ` installs it, `opticez` starts it. No other packages are needed.
 * **Source:** the repository, with the tests and the validation scripts.
 

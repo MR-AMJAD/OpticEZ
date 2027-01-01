@@ -3,7 +3,8 @@
    and the power history. It reads what the app and the 3D view already show and changes no reading. */
 (function (root) {
   'use strict';
-  const AT = root.AT, A = AT.app, $ = id => document.getElementById(id), T = AT.T, U = T.ui3, O = AT.view3dOptions;
+  const AT = root.AT, A = AT.app, $ = id => document.getElementById(id), T = AT.T, O = AT.view3dOptions;
+  let U = T.ui3;
   const V = () => A.view, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   document.querySelectorAll('[data-x]').forEach(e => { e.textContent = U[e.dataset.x]; });
   $('optQ').innerHTML = Object.entries(U.qualities).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
@@ -122,9 +123,39 @@
     g.strokeStyle = '#8fe0f0'; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
     hist.forEach((p, i) => { const x = L + pw * (300 - hist.length + i) / 299, y = yOf(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
   }
+  function experimentTitle(l) {
+    level = l; $('expName').textContent = T.levelNames[l]; $('expBtn').title = T.levelNames[l]; $('benchTitle').textContent = T.levelNames[l].replace(/^[^:]*:\s*/, ''); $('objective').textContent = U.purpose[l] || '';
+  }
+  root.addEventListener('opticez-language', () => {
+    U = T.ui3;
+    for (const m of $('knobs').querySelectorAll('.mountBox'))
+      m.querySelector('h3').textContent = U.groups[m.dataset.part] || m.dataset.part;
+    for (const opt of $('optAir').options) opt.textContent = U.airs[opt.value];
+    $('knobNote').textContent = U.knobNote;
+    const focus = $('viewFocus');
+    if (focus.querySelector('optgroup')) {
+      focus.querySelector('optgroup').label = U.parts;
+      const names = new Map(V().parts().map(p => [p.id,p.name]));
+      for (const opt of focus.options) {
+        const k = opt.value;
+        opt.textContent = !k ? U.closeup : k.startsWith('part:') ? U.groups[k.slice(5)] || names.get(k.slice(5)) || opt.textContent : T.viewNames[k] || k;
+      }
+    }
+    document.querySelectorAll('[data-x]').forEach(e => {
+      if (e.dataset.x) e.textContent = U[e.dataset.x];
+    });
+    for (const opt of $('optQ').options) opt.textContent = U.qualities[opt.value];
+    document.querySelectorAll('#cams [data-c]').forEach(b => { b.textContent = T.viewNames[b.dataset.c]; });
+    $('stepSeg').setAttribute('aria-label', U.step);
+    $('fullBtn').textContent = document.fullscreenElement ? U.leaveFull : U.fullscreen;
+    $('enlargeBtn').textContent = $('enlargeBtn').getAttribute('aria-pressed') === 'true' ? U.smaller : U.enlarge;
+    experimentTitle($('levelSel').value);
+    if (!$('expDlg').hidden) grid();
+    root.dispatchEvent(new Event('resize'));
+  });
   function tick() {
     const b = A.bench; if (!b) return; const st = b.state();
-    if (b !== from) { from = b; hist.length = 0; const l = $('levelSel').value; if (l !== level) { level = l; $('expName').textContent = T.levelNames[l]; $('expBtn').title = T.levelNames[l]; $('benchTitle').textContent = T.levelNames[l].replace(/^[^:]*:\s*/, ''); $('objective').textContent = U.purpose[l] || ''; } badges(); }
+    if (b !== from) { from = b; hist.length = 0; const l = $('levelSel').value; if (l !== level) { experimentTitle(l); } badges(); }
     if (!st.paused && b.cfg.meter && !$('meterBox').hidden ) { if (st.tick * b.cfg.dt > 1) hist.push(Math.max(1e-12, st.meter)); if (hist.length > 300) hist.shift(); trace(b, st); } // the first second is the meter settling
   }
   setInterval(tick, 100);

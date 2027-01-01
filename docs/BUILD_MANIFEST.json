@@ -1,16 +1,16 @@
 {
  "name": "OpticEZ",
- "version": "0.9.0",
+ "version": "0.9.1",
  "versions": {
-  "app": "0.9.0",
+  "app": "0.9.1",
   "physics": "3",
   "scoring": "2",
   "levels": "2"
  },
  "output": {
   "file": "dist/AlignmentTrainer.html",
-  "bytes": 1406310,
-  "sha256": "da922d096d44c332f41c83f41c67aff95d8a2911de0a7fcbf2c6ddd836f12c80"
+  "bytes": 2898815,
+  "sha256": "cd9357aaddcb84fb239cc3698d40e7d7d13c16e9f4abac5af8614c69e7d55e0e"
  },
  "build": "python tools/build.py (Python standard library only); verify with python tools/verify_build.py",
  "dependencies": {
@@ -33,7 +33,7 @@
   },
   {
    "file": "src/engine/config.js",
-   "sha256": "3b9006fa9028b91f4b61f4c41da7b00d025ecc4d08e0b85ec422a2dda33816f8"
+   "sha256": "8dfb06dd453a6a37b779c35387daf1c55d0b4d5a9b5f8b224e419c476d6e65a8"
   },
   {
    "file": "src/engine/par_table.js",
@@ -89,7 +89,43 @@
   },
   {
    "file": "src/ui/strings.js",
-   "sha256": "0500dafe548af906dd4ee2444d9e7798fbb2a0edb70801e84556db9f4386526f"
+   "sha256": "402424f2956932327ecafcfad45fbec31fb55b4fdc1d8b8584364893ebaade66"
+  },
+  {
+   "file": "src/ui/lang/ar.js",
+   "sha256": "50ce296b1689c378c68aab947093e97564c9570c98f5758bcaa8b9cb53cf025f"
+  },
+  {
+   "file": "src/ui/lang/de.js",
+   "sha256": "d16b752fe2eb5aafebca53c5f49585059df057ebf7d8fc8b789d7ea081092c3a"
+  },
+  {
+   "file": "src/ui/lang/es.js",
+   "sha256": "3267fc9b4c879978668cdf49ea7e8bd01984aa65ab60acc0dc540e8e80729ed1"
+  },
+  {
+   "file": "src/ui/lang/fa.js",
+   "sha256": "21de80aec2a5c3aef6137946d38a116bee41683e0e3f254999e94c3b28f72644"
+  },
+  {
+   "file": "src/ui/lang/fr.js",
+   "sha256": "1648f44f3e53bb24c153bcbbe3aa9897140ea0ff1a57eda2ec74e1293f3e9f85"
+  },
+  {
+   "file": "src/ui/lang/ja.js",
+   "sha256": "8ea50bf699a7187426eefaff5494ad461a6dce21d9554b1d5618cda4077f901d"
+  },
+  {
+   "file": "src/ui/lang/ko.js",
+   "sha256": "4f4bfc77b0879ebef19646eeb588b8ae7ca8dd3127cf403d1695b0155d3c17f7"
+  },
+  {
+   "file": "src/ui/lang/ur.js",
+   "sha256": "70d58c4cd629608783c403945143842f2504673433c70ea5ff31f2eb4126bb03"
+  },
+  {
+   "file": "src/ui/lang/zh-Hans.js",
+   "sha256": "3b913d375a9e89f4d75b4c38df418731d94ba6282e502a6851fcbb9c600922ff"
   },
   {
    "file": "src/ui/strings_feedback.js",
@@ -98,6 +134,10 @@
   {
    "file": "src/ui/questions.js",
    "sha256": "e145824f0fbfbad2aea4c91c390c30aeec7e4ff40005ef52df940a0324f9aab3"
+  },
+  {
+   "file": "src/ui/localize.js",
+   "sha256": "422af6e09aef60fdda058c1313b01ea0ffe4d0539501093d621c7244cf765f43"
   },
   {
    "file": "src/ui/beam.js",
@@ -113,35 +153,39 @@
   },
   {
    "file": "src/ui/scene.js",
-   "sha256": "5abd2cc69858e6c0af7b4fb9dc49ecbed9e7e0cb1c83e2ddf4a7675eb8a15682"
+   "sha256": "a4b4ab8352011829dad4aad1007ecbe085834d0d106625d805a820e9ee262252"
   },
   {
    "file": "src/ui/instruments.js",
    "sha256": "2063963541aa831487e7fe30c0c1de2f4e93b479e537727f49d77c7856e95fd3"
   },
   {
+   "file": "src/ui/facet_return.js",
+   "sha256": "3c4ffdcfcf7ceaaa591f8beef6ed7d04de03672504057b7fbe9da023d7459740"
+  },
+  {
    "file": "src/ui/app.js",
-   "sha256": "c60b1370d068e7cb7a72895e0195c19f902edf795dc58f6699c5b9bfbd1ccfb8"
+   "sha256": "b26085995a17ed5c2ffb93993169f789d481079a004d76ba737d79c7734c2e6e"
   },
   {
    "file": "src/ui/layout.js",
-   "sha256": "99dad7c246de471295364a80dc9a28a25e60898754efc2ea919dfafc0dbc2efe"
+   "sha256": "776f27eb76e1bd06eb9a69fb7a0153a36f5f5166010c4f47b695712a2319f105"
   },
   {
    "file": "src/ui/feedback.js",
-   "sha256": "21ad70532981f0c1207f986631099151234b966f3fc55ae835e6e292ddb26e8f"
+   "sha256": "3b5dc4192878d0a54a424495e90bdb5a8e44e6307b9fca56eeee8a79c582b771"
   },
   {
    "file": "src/ui/about.js",
-   "sha256": "a7a0499132433636a685f2cfb2c59ffc57e28ac9d47e59aa3121cb1cff2fb6ab"
+   "sha256": "b6cfad0035b5e3276cd52f15a5007265d9a79e7d9fa36f4faeec1756717eff34"
   },
   {
    "file": "src/ui/index.html",
-   "sha256": "3ed8d451c1e3c6b8fcf0a9de0b2c773101b00bb6e946843684f8420689db5dac"
+   "sha256": "8d8a67f9c38b09efaa78d047aea1ad4b2b9abbc1a6a2984a388522d54f67830a"
   },
   {
    "file": "src/ui/style.css",
-   "sha256": "2590b318325cdde8e83ed1c8ecbb3d921bba8eb7381d46af323dc76bc8ede888"
+   "sha256": "8203622af09992cd430bc6d426940e7c99eb3134ddb9d80c91faf38453e528d1"
   },
   {
    "file": "src/vendor/three-LICENSE.txt",

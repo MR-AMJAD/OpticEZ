@@ -1,6 +1,8 @@
 # Privacy
 
-This describes OpticEZ 0.9.0, the page and the Python package.
+This describes OpticEZ 0.9.1, the page and the Python package.
+
+Opening the hosted version requests the page from GitHub Pages. GitHub receives ordinary web request information such as your IP address. Local storage is shared with other pages on the same origin. Use the downloaded version to run offline.
 
 OpticEZ is one HTML file that runs in your browser. It has no account, no telemetry, no analytics, no tracking, no
 automatic network requests, no uploads and no third-party scripts or remotely loaded files. The automated tests

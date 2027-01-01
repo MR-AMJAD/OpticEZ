@@ -1,0 +1,297 @@
+{
+ "html": "AlignmentTrainer.html",
+ "html_sha256": "cd9357aaddcb84fb239cc3698d40e7d7d13c16e9f4abac5af8614c69e7d55e0e",
+ "mode": "nowebgl",
+ "gpu": false,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "repeats": 1,
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.9",
+ "date": "2027-01-01 01:34:15 UTC",
+ "competing_load": "none started by this script; other programs on the machine were not controlled",
+ "browser_stalls": [],
+ "runs": {
+  "L7 high": {
+   "level": 7,
+   "quality": "high",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 417.4,
+     "p95": 417.4,
+     "max": 417.4
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 418.2,
+     "p95": 418.2,
+     "max": 418.2
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 387.9,
+     "p95": 387.9,
+     "max": 387.9
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 388,
+     "p95": 388,
+     "max": 388
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 390,
+     "p95": 390,
+     "max": 390
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 417.7,
+     "p95": 417.7,
+     "max": 417.7
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 643,
+     "p95": 643,
+     "max": 643
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 643,
+     "p95": 643,
+     "max": 643
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 48.7,
+     "p95": 48.7,
+     "max": 48.7
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 195.2,
+     "p95": 195.2,
+     "max": 195.2
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 2.7,
+     "p95": 3.2,
+     "max": 3.5
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 9.537,
+     "p95": 9.537,
+     "max": 9.537
+    }
+   },
+   "frame_histogram": {
+    "<=17": 0,
+    "17-20": 0,
+    "20-34": 0,
+    ">34": 0
+   },
+   "renderer": "",
+   "canvas": null,
+   "dpr": 1,
+   "scene": null,
+   "errors": [],
+   "notes": []
+  },
+  "L7 low": {
+   "level": 7,
+   "quality": "low",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 551.1,
+     "p95": 551.1,
+     "max": 551.1
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 552.3,
+     "p95": 552.3,
+     "max": 552.3
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 510.3,
+     "p95": 510.3,
+     "max": 510.3
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 510.3,
+     "p95": 510.3,
+     "max": 510.3
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 514.1,
+     "p95": 514.1,
+     "max": 514.1
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 553.7,
+     "p95": 553.7,
+     "max": 553.7
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 871.5,
+     "p95": 871.5,
+     "max": 871.5
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 871.5,
+     "p95": 871.5,
+     "max": 871.5
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 53.9,
+     "p95": 53.9,
+     "max": 53.9
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 181,
+     "p95": 181,
+     "max": 181
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 2.4,
+     "p95": 3.3,
+     "max": 4.9
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 9.537,
+     "p95": 9.537,
+     "max": 9.537
+    }
+   },
+   "frame_histogram": {
+    "<=17": 0,
+    "17-20": 0,
+    "20-34": 0,
+    ">34": 0
+   },
+   "renderer": "",
+   "canvas": null,
+   "dpr": 1,
+   "scene": null,
+   "errors": [],
+   "notes": []
+  },
+  "L12 high": {
+   "level": 12,
+   "quality": "high",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 537,
+     "p95": 537,
+     "max": 537
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 538.2,
+     "p95": 538.2,
+     "max": 538.2
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 495.6,
+     "p95": 495.6,
+     "max": 495.6
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 495.6,
+     "p95": 495.6,
+     "max": 495.6
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 499.3,
+     "p95": 499.3,
+     "max": 499.3
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 537.3,
+     "p95": 537.3,
+     "max": 537.3
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 893.9,
+     "p95": 893.9,
+     "max": 893.9
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 893.9,
+     "p95": 893.9,
+     "max": 893.9
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 21.7,
+     "p95": 21.7,
+     "max": 21.7
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 157.9,
+     "p95": 157.9,
+     "max": 157.9
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 1.5,
+     "p95": 2.1,
+     "max": 2.8
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 9.537,
+     "p95": 9.537,
+     "max": 9.537
+    }
+   },
+   "frame_histogram": {
+    "<=17": 0,
+    "17-20": 0,
+    "20-34": 0,
+    ">34": 0
+   },
+   "renderer": "",
+   "canvas": null,
+   "dpr": 1,
+   "scene": null,
+   "errors": [],
+   "notes": []
+  }
+ },
+ "definitions": "default start-up figures are Level 1 (OpticEZ always opens there) at the requested quality; requested_experiment_load_ms and quality_rebuild_ms are timed from their own call; no figure measures physical display presentation",
+ "screen": [
+  800,
+  600,
+  1920,
+  1080
+ ],
+ "browser": "Chrome/159.0.8154.113",
+ "renderer": ""
+}

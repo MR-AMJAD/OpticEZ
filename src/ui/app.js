@@ -6,8 +6,9 @@
   const LANG_KEY = 'opticez.lang';
   let langCode = 'en';
   try { langCode = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { /* private mode */ }
-  if (!AT.strings[langCode]) langCode = 'en';
-  const T = AT.T = AT.language(langCode);
+  if (!Object.prototype.hasOwnProperty.call(AT.strings, langCode)) langCode = 'en';
+  // Keep the object shared with instruments, feedback and layout stable without mutating English.
+  const T = AT.T = { ...AT.language(langCode) };
   document.documentElement.lang = T.code || langCode;
   document.documentElement.dir = T.dir || 'ltr';
   const STORE_KEY = 'alignmentTrainer.results';
@@ -22,14 +23,17 @@
   const scanPhase = () => calm.matches ? 1 : Math.sin(2 * Math.PI * performance.now() / 1600);
   let focusWaves = 0, scanDrawn = 0, meterShown = { at: 0, P: -1, bench: null };
 
-  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; });
-  document.querySelectorAll('[data-rt]').forEach(e => { e.textContent = T.rail[e.dataset.rt]; });
-  $('levelSel').innerHTML = Object.keys(AT.levels).map(k => `<option value="${k}">${T.levelNames[k]}</option>`).join('');
-  $('levelSel').setAttribute('aria-label', T.levelLabel);
-  $('difficulty').setAttribute('aria-label', T.difficulty); $('difficulty').title = T.difficultyHelp;
-  $('seedIn').title = T.startHelp; $('laser').title = T.laserHelp; $('hint').title = T.hintHelp;
-  $('explainBtn').title = T.explainHelp; $('setupBtn').title = T.setupHelp; $('again').title = T.restartHelp;
-  $('cardPos').setAttribute('aria-label', T.cardPos); $('railPos').setAttribute('aria-label', T.rail.label);
+  function labelControls() {
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; });
+    document.querySelectorAll('[data-rt]').forEach(e => { e.textContent = T.rail[e.dataset.rt]; });
+    $('levelSel').innerHTML = Object.keys(AT.levels).map(k => `<option value="${k}">${T.levelNames[k]}</option>`).join('');
+    $('levelSel').setAttribute('aria-label', T.levelLabel);
+    $('difficulty').setAttribute('aria-label', T.difficulty); $('difficulty').title = T.difficultyHelp;
+    $('seedIn').title = T.startHelp; $('laser').title = T.laserHelp; $('hint').title = T.hintHelp;
+    $('explainBtn').title = T.explainHelp; $('setupBtn').title = T.setupHelp; $('again').title = T.restartHelp;
+    $('cardPos').setAttribute('aria-label', T.cardPos); $('railPos').setAttribute('aria-label', T.rail.label);
+  }
+  labelControls();
 
   // ---------- Instruments (drawn in instruments.js) ----------
   const inst = AT.instruments(() => ({ T, phase: scanPhase(), focus: focusWaves })), { drawFace, WIDE, CLOSE } = inst;
@@ -353,12 +357,15 @@
     const glare = st.laser === 'full' ? ' ' + T.fullGlare : '';
     const quietLong = st.moves && quiet > Math.max(8, cfg.hold);
     if (quietLong) return T.notYetQuiet + glare;
-    if (glare && cfg.kind !== 'lens') return T.goal[levelId] + glare;
-    if (cfg.kind === 'lens') return T.goal[levelId];
-    if (cfg.meter) return T.goal[levelId] + (st.meter < 0.01 * bench.laserPower() ? ' ' + (T.lostBy[levelId] || T.lost) : '');
-    if (cfg.kind === 'lens') return T.goal[levelId];
+    const goal = T.holdLabel
+      ? T.goal[levelId] + ' · ' + T.holdLabel + ' \u2066' + cfg.hold + ' s\u2069'
+      : T.goal[levelId].replace(/\b10 (?=seconds\b|s\b)/g, cfg.hold + ' ');
+    if (glare && cfg.kind !== 'lens') return goal + glare;
+    if (cfg.kind === 'lens') return goal;
+    if (cfg.meter) return goal + (st.meter < 0.01 * bench.laserPower() ? ' ' + (T.lostBy[levelId] || T.lost) : '');
+    if (cfg.kind === 'lens') return goal;
     const f = bench.beamAt(st.irises[0]);
-    return T.goal[levelId] + (Math.hypot(f.u, f.v) > cfg.irises[0].plate ? ' ' + T.lostRail : '');
+    return goal + (Math.hypot(f.u, f.v) > cfg.irises[0].plate ? ' ' + T.lostRail : '');
   }
 
   // ---------- Results kept in this browser ----------
@@ -382,6 +389,7 @@
   }
 
   function render() {
+    AT.facetReturn.render(bench);
     const st = bench.state(), cfg = bench.cfg;
     if (st.done && !saved && assess && !(quiz && quiz.done)) { if (!quiz) openQuiz(); }
     else if (st.done && !saved) {
@@ -585,7 +593,7 @@
       const k = g.blocked ? 'blind' : g.before <= 1 && after > 1 ? 'overshoot' : after > 1.5 * g.before + 0.5 ? 'jump' : null;
       if (k) first = { n: i + 1, k };
     });
-    const qs = (AT.questions && AT.questions[levelId]) || [];
+    const qs = ((T.questions || AT.questions) || {})[levelId] || [];
     return (t ? `<p>${esc(M.observer(t.par, t.time, bench.par))}</p>` : '') +
       `<p>${esc(first ? M.firstMistake(first.n, M.mistakes[first.k]) : M.noMistake)}</p>` +
       `<h3>${esc(M.diagnoseTitle)}</h3><ul>${(T.diagnose[levelId] || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
@@ -625,7 +633,8 @@
   $('resetView').onclick = () => view.resetView(bench);
 
   // ---------- Optics settings ----------
-  const OPT_KEY = 'alignmentTrainer.optics', OT = T.opt, C = AT.opticsChoices;
+  const OPT_KEY = 'alignmentTrainer.optics', C = AT.opticsChoices;
+  let OT = T.opt;
   let optics = AT.opticsDefault;
   try { optics = Object.assign({}, AT.opticsDefault, JSON.parse(localStorage.getItem(OPT_KEY)) || {}); } catch (e) { /* private mode */ }
   // The smallest offered hole that the beam fits through, if the chosen one is too small.
@@ -680,8 +689,11 @@
     try { localStorage.setItem(OPT_KEY, JSON.stringify(optics)); } catch (e) { /* private mode */ }
     closeSetup(); begin(levelId, mode(), bench.seed);
   }
-  $('setupTitle').textContent = OT.title; $('setupClose').textContent = OT.close;
-  $('setupApply').textContent = OT.apply; $('setupDefaults').textContent = OT.defaults; $('setupNote').textContent = OT.note;
+  function setupLabels() {
+    $('setupTitle').textContent = OT.title; $('setupClose').textContent = OT.close;
+    $('setupApply').textContent = OT.apply; $('setupDefaults').textContent = OT.defaults; $('setupNote').textContent = OT.note;
+  }
+  setupLabels();
   $('setupBtn').onclick = openSetup; $('setupClose').onclick = closeSetup; $('setupApply').onclick = applySetup;
   $('setupDefaults').onclick = () => { draft = fitOptics(levelId, AT.opticsDefault); drawSetup(); };
 
@@ -689,11 +701,15 @@
   /* Assessment (review C6, C9, D1): Hard physics, a 20 s hold, no hints, no Explain until the end,
      the beam drawn only on the instruments, and three questions after the hold. Saved as Hard with
      assessment: true. */
+  function meterTitle(cfg) {
+    document.querySelector('#meterBox h2').textContent = cfg.fiber ? T.powerFiber : cfg.filter ? T.powerPinhole : cfg.cavity ? T.powerCavity : cfg.polar ? T.powerPort : cfg.aom ? T.powerDouble : T.powerTitle;
+  }
   function begin(level, diff, seed) {
     levelId = +level; assess = diff === 'assess'; difficulty = assess ? 'hard' : diff;
     try { attemptTrainee = (localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { attemptTrainee = ''; }
     optics = fitOptics(levelId, optics);
     bench = AT.createBench({ level: levelId, difficulty, seed, optics, assessment: assess });
+    AT.facetReturn.render(bench);
     AT.viewOpts.beam = assess ? false : beamPref;
     quiz = null; $('quiz').hidden = true;
     coach = AT.createCoach(bench);
@@ -716,7 +732,7 @@
     document.querySelector('[data-zoom="1"]').hidden = lens;
     $('irisPanel').classList.toggle('lens', lens); $('irisPanel').classList.toggle('scope', !!cfg.cavity);
     $('focusBox').hidden = !cfg.objective;
-    document.querySelector('#meterBox h2').textContent = cfg.fiber ? T.powerFiber : cfg.filter ? T.powerPinhole : cfg.cavity ? T.powerCavity : cfg.polar ? T.powerPort : cfg.aom ? T.powerDouble : T.powerTitle;
+    meterTitle(cfg);
     $('meterBox').classList.toggle('fiber', !!cfg.fiber);
     focusWaves = 0; $('focusPos').value = 0; showFocus();
     if (rail) { const r = cfg.irises[0].rail; $('railPos').min = r[0] * 1000; $('railPos').max = r[1] * 1000; }
@@ -801,11 +817,11 @@
   const scoreNow = () => bench.score(quiz && quiz.done ? { quiz: { right: quiz.right, asked: quiz.items.length } } : undefined);
   function openQuiz() {
     // Three questions from the level's bank, picked and shuffled with this start's number.
-    const bank = (AT.questions && AT.questions[levelId]) || [], rng = AT.makeRng(bench.seed * 7 + levelId);
+    const bank = ((T.questions || AT.questions) || {})[levelId] || [], rng = AT.makeRng(bench.seed * 7 + levelId);
     const order = bank.map((q, i) => ({ i, r: rng.uniform() })).sort((a, b) => a.r - b.r).slice(0, 3);
     const items = order.map(({ i }) => {
       const q = bank[i], idx = q.choices.map((c, k) => ({ k, r: rng.uniform() })).sort((a, b) => a.r - b.r).map(x => x.k);
-      return { q, idx };
+      return { q, idx, original: AT.questions[levelId][i] };
     });
     quiz = { items, at: 0, right: 0, done: !items.length };
     if (quiz.done) return;
@@ -817,6 +833,11 @@
     const it = quiz.items[quiz.at];
     $('quizCount').textContent = T.quiz.count(quiz.at + 1, quiz.items.length);
     $('quizQ').textContent = it.q.q;
+    const original = $('quizEnglish');
+    original.hidden = !T.questions;
+    original.open = false;
+    $('quizSource').textContent = T.questions ? it.original.q + '\n' +
+      it.idx.map((k,n) => String.fromCharCode(65+n) + '. ' + it.original.choices[k]).join('\n') : '';
     $('quizWhy').textContent = ''; $('quizNext').hidden = true;
     $('quizChoices').innerHTML = it.idx.map((k, n) => `<button data-k="${k}">${esc(String.fromCharCode(65 + n) + '. ' + it.q.choices[k])}</button>`).join('');
     $('quizChoices').querySelector('button').focus({ preventScroll: true });
@@ -830,6 +851,7 @@
       x.disabled = true; if (+x.dataset.k === it.q.answer) { x.classList.add('right'); x.textContent = '✓ ' + x.textContent; } else if (x === b) { x.classList.add('wrong'); x.textContent = '✗ ' + x.textContent; } // a mark as well as a colour
     });
     $('quizWhy').textContent = (ok ? T.quiz.right : T.quiz.wrong) + ' ' + it.q.why;
+    if (T.questions) $('quizSource').textContent += '\n' + it.original.why;
     $('quizNext').textContent = quiz.at + 1 < quiz.items.length ? T.quiz.next : T.quiz.finish;
     $('quizNext').hidden = false; $('quizNext').focus({ preventScroll: true });
   };
@@ -841,10 +863,13 @@
   // ---------- Aligned banner ----------
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const starHtml = n => '★'.repeat(n) + `<span class="off">${'★'.repeat(3 - n)}</span>`;
-  const B = T.banner;
-  $('bannerTitle').textContent = B.title; $('bannerRule').textContent = B.rule;
-  $('bannerNext').textContent = B.next; $('bannerAgain').textContent = B.again; $('bannerExplain').textContent = B.explain;
-  $('bannerProgress').textContent = B.progress; $('bannerClose').textContent = B.close;
+  let B = T.banner;
+  function bannerLabels() {
+    $('bannerTitle').textContent = B.title; $('bannerRule').textContent = B.rule;
+    $('bannerNext').textContent = B.next; $('bannerAgain').textContent = B.again; $('bannerExplain').textContent = B.explain;
+    $('bannerProgress').textContent = B.progress; $('bannerClose').textContent = B.close;
+  }
+  bannerLabels();
   // The evaluation, explained: each category with what it measured, the reasons for lost points,
   // what the next star needs, a practice suggestion and the history on this level (review C10).
   function scoreHtml(s) {
@@ -879,25 +904,44 @@
   $('bannerClose').onclick = closeBanner;
 
   // ---------- Progress page: best stars, export for the instructor, settings, keys ----------
-  const NAME_KEY = 'opticez.name', P = T.prog, DIFFS = ['guided', 'bench', 'hard'];
+  let P = T.prog;
+  const NAME_KEY = 'opticez.name', DIFFS = ['guided', 'bench', 'hard'];
   const MAX = 900; // the maximum under scoring version 1, for old results without one
   // Results from scoring version 1 (stars against par) are kept but never mixed with version 2.
   const current = r => r.version === AT.scoring.config.version;
   const starsOf = r => current(r) ? r.stars : 0;
-  $('progTitle').textContent = P.title; $('progClose').textContent = P.close; $('progIntro').textContent = P.intro;
-  $('progExportTitle').textContent = P.exportTitle; $('progNameLabel').textContent = P.name; $('progExport').textContent = P.export;
-  $('progExportHelp').textContent = P.exportHelp; $('progSettingsTitle').textContent = P.settingsTitle;
-  document.querySelector('[data-d="assess"]').title = T.assessHelp;
-  $('progSoundLabel').textContent = P.sound; $('progBeamLabel').textContent = P.beam;
-  $('progBeam').onchange = e => { beamPref = e.target.checked; if (!assess) AT.viewOpts.beam = beamPref; dirty = true;
-    try { localStorage.setItem('opticez.beam', beamPref ? 'on' : 'off'); } catch (er) { /* private mode */ } }; $('progLangLabel').textContent = P.language; $('progKeysTitle').textContent = P.keysTitle;
-  $('progressBtn').title = T.progressHelp; $('block').title = T.blockHelp;
-  $('progKeys').innerHTML = P.keys.map(([k, what]) => `<dt>${esc(k)}</dt><dd>${esc(what)}</dd>`).join('');
   const langs = Object.keys(AT.strings);
-  $('progLang').innerHTML = langs.map(c => `<option value="${esc(c)}">${esc(AT.strings[c].langName || c)}</option>`).join('');
-  $('progLang').value = langCode;
-  $('progLangBox').hidden = langs.length < 2;
-  $('progLangNote').textContent = langs.length < 2 ? '' : P.languageNote;
+  const menus = [$('progLang'), $('quickLang')];
+  for (const menu of menus) {
+    for (const code of langs) {
+      const pack = AT.strings[code];
+      const opt = new Option(pack.langName + (pack.partial ? ' · ' + pack.partial : ''), code);
+      opt.lang = code;
+      opt.dir = pack.dir || 'ltr';
+      menu.add(opt);
+    }
+    menu.onchange = () => changeLanguage(menu.value);
+  }
+  $('progLangBox').hidden = $('quickLang').hidden = langs.length < 2;
+  function progressLabels() {
+    $('progTitle').textContent = P.title; $('progClose').textContent = P.close; $('progIntro').textContent = P.intro;
+    $('progExportTitle').textContent = P.exportTitle; $('progNameLabel').textContent = P.name; $('progExport').textContent = P.export;
+    $('progExportHelp').textContent = P.exportHelp; $('progSettingsTitle').textContent = P.settingsTitle;
+    document.querySelector('[data-d="assess"]').title = T.assessHelp;
+    $('progSoundLabel').textContent = P.sound; $('progBeamLabel').textContent = P.beam;
+    $('progBeam').onchange = e => { beamPref = e.target.checked; if (!assess) AT.viewOpts.beam = beamPref; dirty = true;
+      try { localStorage.setItem('opticez.beam', beamPref ? 'on' : 'off'); } catch (er) { /* private mode */ } }; $('progLangLabel').textContent = P.language; $('progKeysTitle').textContent = P.keysTitle;
+    $('progressBtn').title = T.progressHelp; $('block').title = T.blockHelp;
+    $('progKeys').innerHTML = P.keys.map(([k, what]) => `<dt>${esc(k)}</dt><dd>${esc(what)}</dd>`).join('');
+    $('repClose').textContent = P.close;
+    $('progLangNote').textContent = P.languageNote;
+    for (const menu of menus) {
+      menu.value = langCode;
+      menu.setAttribute('aria-label', P.language);
+      menu.title = P.language + ' · ' + P.languageNote;
+    }
+  }
+  progressLabels();
   try { $('progName').value = localStorage.getItem(NAME_KEY) || ''; } catch (e) { /* private mode */ }
   function bestOf() {
     const best = {};
@@ -913,7 +957,7 @@
     }
     return best;
   }
-  function openProgress() {
+  function progressTable() {
     const best = bestOf(), lv = Object.keys(AT.levels);
     let stars = 0, done = 0;
     const rows = lv.map(l => `<tr><th scope="row">${esc(T.levelNames[l])}${best[l + '/mastery'] ? ` <span class="badge" title="${esc(P.masteryHelp)}">${esc(P.mastery)}</span>`
@@ -927,6 +971,9 @@
     $('progTable').innerHTML = `<thead><tr><th scope="col">${esc(P.level)}</th>${DIFFS.map(d => `<th scope="col">${esc(T[d])}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
     const old = results().filter(r => !current(r)).length;
     $('progTotal').textContent = P.total(stars, 3 * lv.length * DIFFS.length, done, lv.length * DIFFS.length) + (old ? ' · ' + P.legacy(old) : '');
+  }
+  function openProgress() {
+    progressTable();
     $('progSound').checked = soundOn; fillWho(); $('progBeam').checked = beamPref;
     $('progExportNote').textContent = '';
     $('progress').hidden = false; $('progClose').focus();
@@ -943,10 +990,52 @@
     if (soundOn) chime();
   };
   $('progName').oninput = e => { try { localStorage.setItem(NAME_KEY, e.target.value); } catch (err) { /* private mode */ } };
-  $('progLang').onchange = e => {
-    try { localStorage.setItem(LANG_KEY, e.target.value); } catch (err) { /* private mode */ }
-    root.location.reload();
-  };
+  function changeLanguage(code) {
+    if (!langs.includes(code) || code === langCode) return;
+    langCode = code;
+    try { localStorage.setItem(LANG_KEY, code); } catch (err) { /* session only */ }
+    const previous = { parts: T.parts, ui3: T.ui3 };
+    const next = AT.language(code);
+    for (const k of Object.keys(T)) if (!(k in next)) delete T[k];
+    Object.assign(T, next);
+    P = T.prog;
+    B = T.banner; OT = T.opt;
+    setupLabels(); bannerLabels(); reportLabels();
+    $('progLv').options[0].textContent = P.lvAll;
+    $('progDf').options[0].textContent = P.dfAll;
+    $('focusPos').setAttribute('aria-label', T.focusLabel);
+    $('instInfo').textContent = T.instInfo(levelId, bench.cfg, bench.info || {});
+    document.documentElement.lang = code;
+    document.documentElement.dir = T.dir || 'ltr';
+    labelControls();
+    $('levelSel').value = levelId;
+    progressLabels();
+    for (const option of $('progLv').options) if (option.value) option.textContent = T.levelNames[option.value];
+    for (const option of $('progDf').options) if (option.value) option.textContent = T[option.value];
+    if (!$('progress').hidden) {
+      progressTable();
+      $('progLang').focus({preventScroll: true});
+    }
+    // Do not call begin(), move a control or replace a running bench.
+    buildBench();
+    $('lit').setAttribute('stroke', 'rgb(' + AT.beamColour(optics.lambda) + ')');
+    for (const spec of bench.knobs) {
+      const {el, dial} = knobUi[spec.id], name = T.knobs[spec.id];
+      dial.setAttribute('aria-label', name);
+      el.querySelector('b').textContent = T.ui3.short[spec.id] || name;
+      for (const btn of el.querySelectorAll('[data-dir]'))
+        btn.setAttribute('aria-label', T.turnBy(name, stepText(spec.steps[+btn.dataset.step]), +btn.dataset.dir > 0 ? T.cw : T.ccw));
+    }
+    if (view && view.relabel) view.relabel(previous);
+    if (!view) $('benchPanel').title = $('no3dNote').textContent = T.no3d;
+    $('irisTitle').textContent = T.irisTitle[levelId];
+    T.irisNames[levelId].forEach((n, i) => { $('irisName' + i).textContent = n; });
+    document.querySelectorAll('[data-zoom]').forEach(b => { b.textContent = zoom[b.dataset.zoom] ? T.wider : T.closer; });
+    meterTitle(bench.cfg);
+    AT.facetReturn.render(bench);
+    root.dispatchEvent(new Event('opticez-language'));
+    dirty = true;
+  }
   // Every finished attempt as a CSV file (it opens in Excel), for a lab instructor.
   // The export filters: trainee, level, difficulty, from a date, Exam only (review F2).
   function filtered() {
@@ -976,8 +1065,11 @@
       file: `OpticEZ results${name ? ' ' + name.replace(/[\\/:*?"<>|]/g, '') : ''} ${new Date().toISOString().slice(0, 10)}.csv` };
   }
   // Filters and the instructor report (review F2, F3).
-  ['Who', 'Lv', 'Df', 'From', 'Exam'].forEach(k => { $('prog' + k + 'Label').textContent = P[k === 'Exam' ? 'examOnly' : k === 'Who' ? 'who' : k.toLowerCase()]; });
-  $('progReport').textContent = P.report; $('repTitle').textContent = P.repTitle; $('repPrint').textContent = P.print; $('repClose').textContent = P.close;
+  function reportLabels() {
+    ['Who', 'Lv', 'Df', 'From', 'Exam'].forEach(k => { $('prog' + k + 'Label').textContent = P[k === 'Exam' ? 'examOnly' : k === 'Who' ? 'who' : k.toLowerCase()]; });
+    $('progReport').textContent = P.report; $('repTitle').textContent = P.repTitle; $('repPrint').textContent = P.print; $('repClose').textContent = P.close;
+  }
+  reportLabels();
   $('progLv').innerHTML = `<option value="">${esc(P.lvAll)}</option>` + Object.keys(AT.levels).map(l => `<option value="${l}">${esc(T.levelNames[l])}</option>`).join('');
   $('progDf').innerHTML = `<option value="">${esc(P.dfAll)}</option>` + DIFFS.map(d => `<option value="${d}">${esc(T[d])}</option>`).join('');
   function fillWho() {

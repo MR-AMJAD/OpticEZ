@@ -12,6 +12,7 @@
 <body>
 <header>
   <span id="brand" title="OpticEZ: optical alignment made easier to learn">Optic<b>EZ</b></span>
+  <select id="quickLang" aria-label="Language" hidden></select>
   <button id="expBtn" aria-haspopup="dialog"><span class="lab" data-x="experiment"></span><span id="expName"></span></button>
   <select id="levelSel" hidden aria-hidden="true" tabindex="-1"></select>
   <div class="seg" id="difficulty" role="group"><button data-d="guided" data-t="guided"></button><button data-d="bench" data-t="bench"></button><button data-d="hard" data-t="hard"></button><button data-d="assess" data-t="assess"></button></div>
@@ -26,7 +27,7 @@
 <div id="stickyRead" class="num" aria-hidden="true"></div>
 <div id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="quizTitle">
   <div class="bannerTop"><h2 id="quizTitle"></h2><span id="quizCount" class="quiet small"></span></div>
-  <p id="quizQ"></p><div id="quizChoices"></div><p id="quizWhy" class="small" aria-live="polite"></p>
+  <p id="quizQ"></p><div id="quizChoices"></div><details id="quizEnglish" lang="en" dir="ltr" hidden><summary>English original</summary><p id="quizSource" style="white-space:pre-line"></p></details><p id="quizWhy" class="small" aria-live="polite"></p>
   <div class="bannerButtons"><button id="quizNext" class="primary" hidden></button></div>
 </div>
 <div id="banner" hidden role="status" aria-live="polite" aria-labelledby="bannerTitle">
@@ -75,7 +76,23 @@
     </section>
     <section id="meterBox"><div class="panelHead"><h2 data-t="powerTitle"></h2><span class="grow"></span><div class="seg" id="traceScale" role="group"><button data-s="log">log</button><button data-s="lin">lin</button></div></div>
       <div class="lcd"><div class="lcdTop"><div id="power" class="num"></div><p id="meterInfo" class="quiet"></p></div><canvas id="trace" role="img" aria-label="The reading over the last 30 seconds"></canvas></div>
-      <div id="bar"><i></i></div><div class="scale num"><span>0</span><span id="scaleMid"></span><span id="scaleTop"></span></div></section>
+      <div id="bar"><i></i></div><div class="scale num"><span>0</span><span id="scaleMid"></span><span id="scaleTop"></span></div>
+      <details id="facetLab" hidden>
+        <summary><span id="facetTitle" data-facet="0"></span></summary>
+        <p data-facet="1"></p>
+        <div class="facetOptions">
+          <label><input type="checkbox" id="facetAR"><span data-facet="2"></span></label>
+          <label><input type="checkbox" id="facetIso"><span data-facet="3"></span></label>
+        </div>
+        <dl>
+          <dt data-facet="4"></dt><dd id="facet_incident" dir="ltr"></dd>
+          <dt><span data-facet="5"></span> <small dir="ltr" id="facetRatio"></small></dt><dd id="facet_reflected" dir="ltr"></dd>
+          <dt data-facet="6"></dt><dd id="facet_guided" dir="ltr"></dd>
+          <dt data-facet="7"></dt><dd id="facet_returned" dir="ltr"></dd>
+        </dl>
+        <p data-facet="8"></p>
+        <p class="quiet" data-facet="9"></p>
+      </details></section>
     <section id="laserPanel"><h2 data-x="laser"></h2><div class="row3"><div class="seg" id="laser" role="group"><span class="segLabel" data-t="laserLabel" hidden></span><button data-p="low" data-t="low"></button><button data-p="full" data-t="full"></button></div>
       <button id="block" aria-pressed="false"></button><button id="setupBtn" data-t="setup"></button></div></section>
     <section id="lowPanel"><div class="cardBox"><canvas width="1" height="1" id="card" role="img" aria-label="The card: what the beam looks like where the card is placed"></canvas>

@@ -546,7 +546,7 @@ def test56(c):
 def test57(c):
     print("57. The public beta candidate: version, documents, repository setting, engine against rc.5, package lists (rc.6)")
     setup(c)
-    check(f"the application calls itself {VERSION}, not a beta or a release candidate", VERSION == "0.9.0" and c.run("AT.VERSION.app") == VERSION and not re.search(r"beta\.1|OpticEZ 1\.0\.0", c.run("document.body.textContent")))
+    check(f"the application calls itself {VERSION}, not a beta or a release candidate", VERSION == "0.9.1" and c.run("AT.VERSION.app") == VERSION and not re.search(r"beta\.1|OpticEZ 1\.0\.0", c.run("document.body.textContent")))
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     check("CITATION.cff names this version and the repository", f'version: "{VERSION}"' in cff and 'repository-code: "https://github.com/MR-AMJAD/OpticEZ"' in cff, re.findall(r"version.*", cff)[:2])
     for f in ("README.md", "CHANGELOG.md", "RELEASE_NOTES.md", "SCIENTIFIC_VALIDATION.md", "KNOWN_LIMITATIONS.md", "PRIVACY.md", "FEEDBACK.md", "QUICK_START.md", "INSTRUCTOR_GUIDE.md", "MODEL_LIMITATIONS.md"):

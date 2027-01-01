@@ -1,11 +1,17 @@
 # OpticEZ — Interactive Optical Alignment Laboratory
 
+Choose English, French, German, Spanish, Simplified Chinese, Japanese, Korean, Persian, Arabic or Urdu in the trainer. Translations are preliminary and await specialist review. Use English to check unfamiliar terminology.
+
+In Level 7 Guided mode, expand the fiber back-reflection panel to compare bare and coated facets with optional isolation. This illustrates optical power returning in the launch mode. It does not predict laser instability. The alignment model, scoring and completion criteria are unchanged.
+
+[Open in your browser](https://mr-amjad.github.io/OpticEZ/) or use the offline version. Visiting the hosted page contacts GitHub. Progress may differ between hosted and local copies.
+
 OpticEZ is an interactive, physics-based optical alignment simulator for students, instructors and optical engineers.
 It provides thirteen optical experiments in a virtual laboratory that runs offline in a web browser.
 
 **Two ways to use it.** Both give the same application, which runs on your computer, in your browser:
 
-1. **One file, no Python:** download `OpticEZ_0.9.0.html` from the [releases page](https://github.com/MR-AMJAD/OpticEZ/releases) and open it in
+1. **One file, no Python:** download `OpticEZ_0.9.1.html` from the [releases page](https://github.com/MR-AMJAD/OpticEZ/releases) and open it in
    Chrome or Edge.
 2. **With Python:**
 
@@ -18,12 +24,12 @@ It provides thirteen optical experiments in a virtual laboratory that runs offli
 
    The first command installs, once. The second starts the application, every time.
 
-**Version 0.9.0, Public Preview** · MIT licence · simulation only: checked against independent numerical references, not
+**Version 0.9.1, Public Preview** · MIT licence · simulation only: checked against independent numerical references, not
 yet compared with laboratory measurements or tested with learners
 
 ![Level 9, a Mach-Zehnder interferometer: the 3D bench, the interference camera and the far card](docs/screenshots/level09_mach_zehnder.png)
 
-> **Status of this release: OpticEZ 0.9.0, Public Preview**, the first public version.
+> **Status of this release: OpticEZ 0.9.1, Public Preview**.
 > OpticEZ is an educational optical alignment simulator. It uses documented physical models and
 > approximations, and its numerical calculations have been checked against independent references. It has not yet
 > been experimentally compared with a complete physical optical bench, and human learning effectiveness has not yet
@@ -94,7 +100,7 @@ no optics of its own. Once the application is on your computer, both ways work w
 
 ### Method 1: the standalone file
 
-1. Download `OpticEZ_0.9.0.html` from the [releases page](https://github.com/MR-AMJAD/OpticEZ/releases).
+1. Download `OpticEZ_0.9.1.html` from the [releases page](https://github.com/MR-AMJAD/OpticEZ/releases).
 2. Open it in Chrome or Edge (double-click it, or drag it into a browser window).
 
 No Python, no installation, no account. To remove it, delete the file. In the source folder the same file is
@@ -122,7 +128,7 @@ python -m opticez
 ```
 
 If `pip` finds no package of that name, install the wheel from the [releases page](https://github.com/MR-AMJAD/OpticEZ/releases)
-(`pip install opticez-0.9.0-py3-none-any.whl`) or use Method 1.
+(`pip install opticez-0.9.1-py3-none-any.whl`) or use Method 1.
 
 | Command | What it does |
 |---|---|
@@ -273,7 +279,7 @@ the [Actions page](https://github.com/MR-AMJAD/OpticEZ/actions).
 ## Cite
 
 If you use OpticEZ in teaching or research, cite it with the details in [CITATION.cff](CITATION.cff) (title, version,
-licence): MR-AMJAD, *OpticEZ* (version 0.9.0), 2026, software, https://github.com/MR-AMJAD/OpticEZ. GitHub's "Cite this repository" box uses that file.
+licence): MR-AMJAD, *OpticEZ* (version 0.9.1), 2026, software, https://github.com/MR-AMJAD/OpticEZ. GitHub's "Cite this repository" box uses that file.
 
 ## Laser safety
 

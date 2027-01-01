@@ -2,7 +2,8 @@
    shown. While an Exam runs only the statement, the safety note and the version are shown. */
 (function (root) {
   'use strict';
-  const AT = root.AT, A = AT.app, B = AT.T.about, $ = id => document.getElementById(id);
+  const AT = root.AT, A = AT.app, $ = id => document.getElementById(id);
+  let B = AT.T.about;
   const box = document.createElement('div');
   box.id = 'about'; box.className = 'overlay'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'abTitle');
   box.innerHTML = `<div class="sheet abSheet"><div class="exHead"><h2 id="abTitle" tabindex="-1">${B.title}</h2><button id="abClose">${B.close}</button></div><div id="abBody"></div></div>`;
@@ -23,6 +24,13 @@
     if (from && from.isConnected && from.offsetParent !== null) from.focus(); else $('aboutBtn').focus();
   }
   $('abClose').onclick = close; AT.trapFocus(box, close);
-  document.querySelectorAll('[data-about]').forEach(b => { if (b.id === 'aboutBtn') b.setAttribute('aria-label', B.button); else b.textContent = B.button; b.title = B.button; b.onclick = () => open(b); });
+  function refreshLabels() {
+    B = AT.T.about;
+    $('abClose').textContent = B.close;
+    $('abTitle').textContent = B.title;
+    document.querySelectorAll('[data-about]').forEach(b => { if (b.id === 'aboutBtn') b.setAttribute('aria-label', B.button); else b.textContent = B.button; b.title = B.button; b.onclick = () => open(b); });
+  }
+  refreshLabels();
+  root.addEventListener('opticez-language', refreshLabels);
   AT.about = { open, close };
 })(globalThis);

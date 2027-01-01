@@ -1,8 +1,8 @@
 # Feedback
 
-This describes OpticEZ 0.9.0.
+This describes OpticEZ 0.9.1.
 
-OpticEZ 0.9.0 is a public preview. Reports of scientific errors, wrong instrument behaviour, bugs, usability problems and
+OpticEZ 0.9.1 is a public preview. Reports of scientific errors, wrong instrument behaviour, bugs, usability problems and
 ideas are welcome, from students, instructors, researchers and engineers. The app needs no account,
 registration, name or e-mail to make a report, and it sends nothing.
 

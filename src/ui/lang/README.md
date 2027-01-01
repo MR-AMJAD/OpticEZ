@@ -1,6 +1,22 @@
 # Adding a language
 
-All the words on screen are in `src/ui/strings.js`, in the object `AT.strings.en`. To add a language:
+The development build loads the nine draft packs after strings.js. After the
+feedback and question dictionaries load, localize.js binds each catalog to
+the base data. A dotted path selects a static string. A suffix such as #2
+identifies a literal fragment of a formatter. Keys beginning with @ are
+shared words. Look up the surrounding English sentence in localize.js
+before editing a fragment. Keep all interpolation, markup, identifiers,
+equations and units intact. Never translate response IDs or answer indices.
+
+Run `node tests/language_audit.cjs` from the project root. Check the bundled languages in Chrome with `python tests/multilingual_preview.py` and `python tests/locale_exams.py` after building the trainer. These browser tests require Playwright. Changing English formatters requires
+reviewing their localized counterparts in localize.js as well.
+
+See the [next-release language plan](../../../docs/roadmap/MULTILINGUAL_SUPPORT.md)
+for target languages and review criteria.
+
+The base dictionary is `AT.strings.en` in `src/ui/strings.js`. Questions, feedback
+and some instrument text also live outside this dictionary. Use a localized
+`partial` label for incomplete packs. To add a language:
 
 1. Make a file here named after the language code, for example `de.js` or `fa.js`:
 
@@ -26,7 +42,7 @@ All the words on screen are in `src/ui/strings.js`, in the object `AT.strings.en
 
 3. Run `python tools/build.py`. Every `.js` file in this folder is built in after `strings.js`.
 
-4. Open the app, press P for the Progress page, and pick the language under Settings. The choice is kept
+4. Use the header or Progress settings to switch without restarting. The choice is kept
    in the browser. The language list only appears once there are two or more languages.
 
 Physics symbols and units (λ, µm, mrad, mW) stay as they are in every language.

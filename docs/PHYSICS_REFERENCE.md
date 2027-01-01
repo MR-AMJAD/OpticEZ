@@ -83,7 +83,7 @@ best the optics allow; tolerances solved on the exact model so the worst mix kee
 The facet sits where the focus stage has put it: power, completion, card and both views all use that
 place. Default optics: 83.86% at the focal plane, 88.02% at the best stage position (7.59 µm further).
 Limits: the fiber mode is taken as Gaussian (good for step-index single-mode fibers near their
-operating wavelength); lens aberrations and Fresnel losses neglected. Validated: groups 10, 17
+operating wavelength); the core model neglects lens aberrations and Fresnel losses. See the separate [Guided reflection comparison](FACET_RETURN.md). Validated: groups 10, 17
 (NumPy 2D overlap, ABCD chief ray, all 36 option combinations).
 
 ## Level 8: Michelson

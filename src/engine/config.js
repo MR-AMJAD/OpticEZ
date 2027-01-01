@@ -45,7 +45,7 @@
      a few µm to sub-µm and do not usually state backlash; values here are to be checked against
      the mounts an institution uses. */
   // Versions stored with every attempt (review F1).
-  AT.VERSION = { app: '0.9.0', physics: 3, scoring: 2, levels: 2 };
+  AT.VERSION = { app: '0.9.1', physics: 3, scoring: 2, levels: 2 };
   AT.mech = {
     mirror: { backlash: 1, name: 'kinematic mount, fine-thread screw' },
     linear: { backlash: 0.5, name: 'linear stage, micrometer with spring preload' },

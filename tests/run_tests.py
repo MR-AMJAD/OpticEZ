@@ -1179,7 +1179,18 @@ def test14(c):
     c.run("document.getElementById('progSound').click()")
     check("the sound can be switched on, and is remembered", c.run("AT.app.soundOn && localStorage.getItem('opticez.sound')==='on'"))
     c.run("document.getElementById('progSound').click()")
-    check("with one language the language choice is hidden", c.run("document.getElementById('progLangBox').hidden"))
+    choices = c.run('''(() => {
+      const ids = ['progLang','quickLang'];
+      return ids.map(id => {
+        const menu = document.getElementById(id);
+        return {hidden: menu.hidden || (id === 'progLang' && document.getElementById('progLangBox').hidden),
+                value: menu.value, options: Array.from(menu.options, o => [o.value,o.lang,o.dir]).sort()};
+      });
+    })()''')
+    codes = sorted('en fr de es zh-Hans ja ko ar fa ur'.split())
+    options = [[code, code, 'rtl' if code in ('ar', 'fa', 'ur') else 'ltr'] for code in codes]
+    check("header and progress offer the ten languages with their correct text directions",
+          choices == [dict(hidden=False, value="en", options=options)] * 2, str(choices))
     c.run("document.querySelector('#progTable button[data-pl=\"4\"][data-pd=\"hard\"]').click()")
     check("choosing a cell starts that level and difficulty", c.run("[AT.app.bench.levelId,AT.app.bench.difficulty,document.getElementById('progress').hidden]") == [4, "hard", True])
     # Keys
@@ -1219,8 +1230,13 @@ def test14(c):
     # The top bar stays on one line with long readings.
     tall = []
     for lv in range(1, 14):
-        c.run(f"AT.app.begin({lv},'bench',3); document.getElementById('moves').textContent=AT.T.movesPar(188,402); document.getElementById('clock').textContent='12:34'")
-        h = c.run("document.querySelector('header').getBoundingClientRect().height")
+        # Measure in the same frame, before the live clock replaces the long readings.
+        h = c.run(f'''(() => {{
+          AT.app.begin({lv},'bench',3);
+          document.getElementById('moves').textContent=AT.T.movesPar(188,402);
+          document.getElementById('clock').textContent='12:34';
+          return document.querySelector('header').getBoundingClientRect().height;
+        }})()''')
         if h > 50:
             tall.append(f"{lv}: {h:.0f}")
     check("the top bar fits one line on a 1366 px laptop with 3-digit moves", not tall, ", ".join(tall))

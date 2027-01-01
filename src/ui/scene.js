@@ -702,6 +702,20 @@
     const host = canvas.parentElement, tagBox = document.createElement('div');
     tagBox.className = 'tags3d'; tagBox.setAttribute('aria-hidden', 'true'); tagBox.innerHTML = '<svg class="lines3d"></svg>'; const lines = tagBox.firstChild; if (host) host.append(tagBox);
     let tagEls = [];
+    // Relabel the existing meshes without resetting the camera or moving the optics.
+    function relabel(previous) {
+      const labels = new Map();
+      for (const [old, next] of [[previous.parts, AT.T.parts], [previous.ui3.names, AT.T.ui3.names]]) {
+        for (const [k,v] of Object.entries(old)) {
+          if (Array.isArray(v)) v.forEach((n,i) => labels.set(n,next[k][i]));
+          else labels.set(v,next[k]);
+        }
+      }
+      for (const p of Object.values(parts)) p.name = labels.get(p.name) || p.name;
+      for (const d of details) if (d.key) d.text = AT.T.ui3.detail[d.key];
+      buildLabels();
+      placeLabels();
+    }
     function buildLabels() {
       tagEls.forEach(t => t.el.remove()); tagEls = [];
       const add = (text, at, part, kind) => { const el = document.createElement('span'); el.className = 'tag3d ' + kind; el.textContent = text; if (part) el.dataset.part = part; tagBox.append(el); tagEls.push({ el, at, part, kind, w: 0, h: 0 }); };
@@ -821,7 +835,7 @@
       if (k === 'magnify' && bench0 && lastSt) update(bench0, lastSt, selectedKnob);
       dirty = shadowDirty = true; canvas.dispatchEvent(new CustomEvent('options'));
     }
-    return { hover: id => hoverKnob(id, true), build, update, render, resetView, focus, views, knobAt, knobPoint, camera, controls, snapshot, go, select, setOption, normals, screws, perf, draw, renderer, options: O,
+    return { hover: id => hoverKnob(id, true), relabel, build, update, render, resetView, focus, views, knobAt, knobPoint, camera, controls, snapshot, go, select, setOption, normals, screws, perf, draw, renderer, options: O,
       beamDrawn: () => beam && beam.visible ? segEnds : [], magnification: MAG, parts: () => Object.values(parts).filter(p => p.id !== 'card').map(p => ({ id: p.id, name: p.name, knobs: p.knobs.slice() })),
       partOf: id => knobs[id] ? knobs[id].part : null, get cutawayAllowed() { return !(AT.viewOpts && AT.viewOpts.beam === false); },
       stagePos: () => stage7 ? -stage7.position.z : 0, get preset() { return preset; }, get reflections() { return reflections; },

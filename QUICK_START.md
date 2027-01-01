@@ -1,6 +1,6 @@
 # Quick start
 
-1. **Get OpticEZ 0.9.0.** Either the single file `OpticEZ_0.9.0.html` from https://github.com/MR-AMJAD/OpticEZ/releases
+1. **Get OpticEZ 0.9.1.** [Launch in a browser](https://mr-amjad.github.io/OpticEZ/) or use either the single file `OpticEZ_0.9.1.html` from https://github.com/MR-AMJAD/OpticEZ/releases
    (`dist/AlignmentTrainer.html` in the source): it is the whole program, with no install and no account. Or with Python:
    `pip install OpticEZ` once, then `opticez` whenever you want to start it. Both work offline afterwards.
 2. **Open it** in Chrome or Edge (tested); the `opticez` command opens your default browser by itself. Firefox and Safari have not been tested yet.

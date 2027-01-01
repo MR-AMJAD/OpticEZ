@@ -1,0 +1,465 @@
+{
+ "html": "AlignmentTrainer.html",
+ "html_sha256": "cd9357aaddcb84fb239cc3698d40e7d7d13c16e9f4abac5af8614c69e7d55e0e",
+ "mode": "software",
+ "gpu": false,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "repeats": 1,
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.9",
+ "date": "2027-01-01 01:35:33 UTC",
+ "competing_load": "none started by this script; other programs on the machine were not controlled",
+ "browser_stalls": [],
+ "runs": {
+  "L7 high": {
+   "level": 7,
+   "quality": "high",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 1891.8,
+     "p95": 1891.8,
+     "max": 1891.8
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 1893,
+     "p95": 1893,
+     "max": 1893
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 912.2,
+     "p95": 912.2,
+     "max": 912.2
+    },
+    "default_models_ms": {
+     "n": 1,
+     "median": 912.2,
+     "p95": 912.2,
+     "max": 912.2
+    },
+    "default_render_submitted_ms": {
+     "n": 1,
+     "median": 1888.1,
+     "p95": 1888.1,
+     "max": 1888.1
+    },
+    "default_render_completed_ms": {
+     "n": 1,
+     "median": 3697.9,
+     "p95": 3697.9,
+     "max": 3697.9
+    },
+    "default_animation_frame_ms": {
+     "n": 1,
+     "median": 3692.9,
+     "p95": 3692.9,
+     "max": 3692.9
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 912.2,
+     "p95": 912.2,
+     "max": 912.2
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 914.7,
+     "p95": 914.7,
+     "max": 914.7
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 1892,
+     "p95": 1892,
+     "max": 1892
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 1925.7,
+     "p95": 1925.7,
+     "max": 1925.7
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 1925.7,
+     "p95": 1925.7,
+     "max": 1925.7
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 2533.6,
+     "p95": 2533.6,
+     "max": 2533.6
+    },
+    "quality_rebuild_ms": {
+     "n": 1,
+     "median": 1966.5,
+     "p95": 1966.5,
+     "max": 1966.5
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 2690,
+     "p95": 2690,
+     "max": 2690
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 2.2,
+     "p95": 3.5,
+     "max": 13.3
+    },
+    "js_submit_ms": {
+     "n": 16,
+     "median": 2,
+     "p95": 3.8,
+     "max": 3.8
+    },
+    "gpu_ms": {
+     "n": 15,
+     "median": 554.51,
+     "p95": 691.975,
+     "max": 691.975
+    },
+    "frame_interval_ms": {
+     "n": 15,
+     "median": 583.3,
+     "p95": 1383.3,
+     "max": 1383.3
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 51.022,
+     "p95": 51.022,
+     "max": 51.022
+    }
+   },
+   "frame_histogram": {
+    "<=17": 0,
+    "17-20": 0,
+    "20-34": 3,
+    ">34": 12
+   },
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "canvas": [
+    1284,
+    571
+   ],
+   "dpr": 1,
+   "scene": {
+    "calls": 192,
+    "triangles": 555372,
+    "geometries": 118,
+    "textures": 12
+   },
+   "errors": [],
+   "notes": []
+  },
+  "L7 low": {
+   "level": 7,
+   "quality": "low",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 1338.4,
+     "p95": 1338.4,
+     "max": 1338.4
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 1339.4,
+     "p95": 1339.4,
+     "max": 1339.4
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 712.9,
+     "p95": 712.9,
+     "max": 712.9
+    },
+    "default_models_ms": {
+     "n": 1,
+     "median": 712.9,
+     "p95": 712.9,
+     "max": 712.9
+    },
+    "default_render_submitted_ms": {
+     "n": 1,
+     "median": 1332.9,
+     "p95": 1332.9,
+     "max": 1332.9
+    },
+    "default_render_completed_ms": {
+     "n": 1,
+     "median": 2270.2,
+     "p95": 2270.2,
+     "max": 2270.2
+    },
+    "default_animation_frame_ms": {
+     "n": 1,
+     "median": 2267.9,
+     "p95": 2267.9,
+     "max": 2267.9
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 713,
+     "p95": 713,
+     "max": 713
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 715.6,
+     "p95": 715.6,
+     "max": 715.6
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 1339,
+     "p95": 1339,
+     "max": 1339
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 1385.8,
+     "p95": 1385.8,
+     "max": 1385.8
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 1385.8,
+     "p95": 1385.8,
+     "max": 1385.8
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 730.8,
+     "p95": 730.8,
+     "max": 730.8
+    },
+    "quality_rebuild_ms": {
+     "n": 1,
+     "median": 547.4,
+     "p95": 547.4,
+     "max": 547.4
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 1201.7,
+     "p95": 1201.7,
+     "max": 1201.7
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 2.3,
+     "p95": 2.9,
+     "max": 3.9
+    },
+    "js_submit_ms": {
+     "n": 60,
+     "median": 1.8,
+     "p95": 2.3,
+     "max": 3.1
+    },
+    "gpu_ms": {
+     "n": 57,
+     "median": 92.06,
+     "p95": 111.135,
+     "max": 189.303
+    },
+    "frame_interval_ms": {
+     "n": 59,
+     "median": 133.4,
+     "p95": 166.6,
+     "max": 233.4
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 33.474,
+     "p95": 33.474,
+     "max": 33.474
+    }
+   },
+   "frame_histogram": {
+    "<=17": 0,
+    "17-20": 0,
+    "20-34": 2,
+    ">34": 57
+   },
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "canvas": [
+    1284,
+    571
+   ],
+   "dpr": 1,
+   "scene": {
+    "calls": 111,
+    "triangles": 179756,
+    "geometries": 117,
+    "textures": 8
+   },
+   "errors": [],
+   "notes": []
+  },
+  "L12 high": {
+   "level": 12,
+   "quality": "high",
+   "timings": {
+    "navigation_to_dom_ms": {
+     "n": 1,
+     "median": 1908.4,
+     "p95": 1908.4,
+     "max": 1908.4
+    },
+    "navigation_to_load_ms": {
+     "n": 1,
+     "median": 1909.2,
+     "p95": 1909.2,
+     "max": 1909.2
+    },
+    "app_initialized_ms": {
+     "n": 1,
+     "median": 937.8,
+     "p95": 937.8,
+     "max": 937.8
+    },
+    "default_models_ms": {
+     "n": 1,
+     "median": 937.9,
+     "p95": 937.9,
+     "max": 937.9
+    },
+    "default_render_submitted_ms": {
+     "n": 1,
+     "median": 1904.5,
+     "p95": 1904.5,
+     "max": 1904.5
+    },
+    "default_render_completed_ms": {
+     "n": 1,
+     "median": 3636.4,
+     "p95": 3636.4,
+     "max": 3636.4
+    },
+    "default_animation_frame_ms": {
+     "n": 1,
+     "median": 3631.7,
+     "p95": 3631.7,
+     "max": 3631.7
+    },
+    "controls_present_ms": {
+     "n": 1,
+     "median": 938,
+     "p95": 938,
+     "max": 938
+    },
+    "controls_visible_ms": {
+     "n": 1,
+     "median": 942.8,
+     "p95": 942.8,
+     "max": 942.8
+    },
+    "first_input_ms": {
+     "n": 1,
+     "median": 1908.7,
+     "p95": 1908.7,
+     "max": 1908.7
+    },
+    "first_response_ms": {
+     "n": 1,
+     "median": 1975.5,
+     "p95": 1975.5,
+     "max": 1975.5
+    },
+    "first_beam_change_ms": {
+     "n": 1,
+     "median": 1975.5,
+     "p95": 1975.5,
+     "max": 1975.5
+    },
+    "requested_experiment_load_ms": {
+     "n": 1,
+     "median": 2590.6,
+     "p95": 2590.6,
+     "max": 2590.6
+    },
+    "quality_rebuild_ms": {
+     "n": 1,
+     "median": 1888.6,
+     "p95": 1888.6,
+     "max": 1888.6
+    },
+    "warm_reload_models_ms": {
+     "n": 1,
+     "median": 1930.2,
+     "p95": 1930.2,
+     "max": 1930.2
+    },
+    "instrument_redraw_ms": {
+     "n": 120,
+     "median": 1.9,
+     "p95": 12,
+     "max": 28.3
+    },
+    "js_submit_ms": {
+     "n": 16,
+     "median": 2.2,
+     "p95": 3.4,
+     "max": 3.4
+    },
+    "gpu_ms": {
+     "n": 14,
+     "median": 549.327,
+     "p95": 619.872,
+     "max": 619.872
+    },
+    "frame_interval_ms": {
+     "n": 15,
+     "median": 583.3,
+     "p95": 1199.9,
+     "max": 1199.9
+    },
+    "js_heap_mb": {
+     "n": 1,
+     "median": 57.507,
+     "p95": 57.507,
+     "max": 57.507
+    }
+   },
+   "frame_histogram": {
+    "<=17": 0,
+    "17-20": 0,
+    "20-34": 4,
+    ">34": 11
+   },
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "canvas": [
+    1284,
+    521
+   ],
+   "dpr": 1,
+   "scene": {
+    "calls": 274,
+    "triangles": 622812,
+    "geometries": 165,
+    "textures": 12
+   },
+   "errors": [],
+   "notes": []
+  }
+ },
+ "definitions": "default start-up figures are Level 1 (OpticEZ always opens there) at the requested quality; requested_experiment_load_ms and quality_rebuild_ms are timed from their own call; no figure measures physical display presentation",
+ "screen": [
+  800,
+  600,
+  1920,
+  1080
+ ],
+ "browser": "Chrome/159.0.8154.113",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

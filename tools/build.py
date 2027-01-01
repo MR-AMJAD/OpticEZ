@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ["optics", "rng", "config", "par_table", "score", "expert", "observer", "bench", "lens", "relay", "hard", "extra", "more", "coach", "explain"]
-UI = ["owner_settings", "strings", "strings_feedback", "questions", "beam", "hardware", "optomech", "scene", "instruments", "app", "layout", "feedback", "about"]
+UI = ["owner_settings", "strings", "strings_feedback", "questions", "localize", "beam", "hardware", "optomech", "scene", "instruments", "facet_return", "app", "layout", "feedback", "about"]
 VENDOR = ["three.min"]
 OUT = ROOT / "dist" / "AlignmentTrainer.html"
 MANIFEST = ROOT / "docs" / "BUILD_MANIFEST.json"

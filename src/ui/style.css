@@ -31,7 +31,7 @@ section { background:var(--panel); border:1px solid var(--edge); border-radius:8
 #view3dWrap { position:relative; }
 #view3d { display:block; width:100%; height:222px; aspect-ratio:auto; border-radius:6px; touch-action:none; cursor:grab; }
 .help3d { position:absolute; left:8px; bottom:6px; font-size:12px; color:#c9d0cb; background:rgba(18,21,23,.65); padding:2px 7px; border-radius:4px; pointer-events:none; }
-#benchView text { fill:var(--quiet); font-size:13px; text-anchor:middle; }
+#benchView text { fill:var(--quiet); font-size:14px; text-anchor:middle; }
 #cardGlyph, #irisGlyph { cursor:grab; touch-action:none; }
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 figure { margin:0; } canvas { display:block; width:100%; aspect-ratio:1; border-radius:6px; }
@@ -303,3 +303,54 @@ main.big #irisPanel.scope .pair { grid-template-columns:minmax(0,1.7fr) minmax(0
 #laserPanel { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
 /* Phone: the experiment name keeps the first row; Progress and Feedback get a row of their own under the difficulty. */
 @media (max-width:760px) { #progressBtn, #feedbackBtn { order:10; flex:1 1 40%; } #aboutBtn { display:none; } .fbSheet, .abSheet { padding:12px; } #feedback button, #feedback select, .fbFile { min-height:42px; } .fbFile { padding-top:9px; } .fbQ { flex-direction:column; } }
+
+/* Localise navigation without mirroring physical controls, plots or signed readings. */
+#quickLang { max-width: 10.8em; min-width: 6em; text-overflow: ellipsis; }
+html[dir=rtl] :is(.num,canvas,input[type=range],#knobs,#stepSeg,#traceScale,#stickyRead,#brand) {
+  direction:ltr; unicode-bidi:isolate;
+}
+html[dir=rtl] :is(#quiz,#banner,#explain,#feedback,#about,#setup) { text-align:start; }
+#quizEnglish { margin-block:10px; text-align:left; }
+#quizEnglish summary { cursor:pointer; }
+html[dir=rtl] #expGrid button { text-align:start; }
+html[lang=ur] :is(button,select,#objective) { line-height:1.65; }
+@media (max-width:760px) {
+  #quickLang { max-width:8.3em; }
+  header #expBtn { max-width:100%; min-width:0; }
+}
+
+#stageBox.flat, #benchView, #irisPanel figure canvas { direction:ltr; }
+#noteText, .knob b, .mountBox h3, #irisTitle, #irisName0, #irisName1 { overflow-wrap:anywhere; }
+#noteText, #abBody .fbNote { unicode-bidi:plaintext; }
+#knobs .knob .row { display:grid; grid-template-columns:auto minmax(0,78px) auto; }
+#knobs .knob .row .dial { width:100%; height:auto; aspect-ratio:1; }
+@media(max-width:760px) {
+  #quickLang { max-width:7.2em; }
+  #benchTitle { white-space:normal; overflow-wrap:anywhere; }
+  #knobs .mountGrid { grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)) !important; }
+  #knobs .mountBox { min-width:0; }
+  #knobs .knob .row { grid-template-columns:auto minmax(0,70px) auto; }
+}
+
+#facetLab {margin-top:10px;border-top:1px solid var(--edge);padding-top:9px;overflow-wrap:anywhere}
+#facetLab summary {cursor:pointer;color:#78def7;padding:5px 0;font-size:15px}
+#facetLab p {font-size:14px;line-height:1.45;margin:8px 0}
+#facetLab label {display:flex;align-items:center;gap:7px;min-height:34px;cursor:pointer}
+#facetLab input {width:18px;height:18px;flex:none;accent-color:#72d9ee}
+#facetLab dl {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 10px;margin:8px 0;background:#0b1622;padding:12px;border-radius:7px}
+#facetLab small {font-size:12px;display:inline-block;color:var(--quiet)}
+#facetLab dd {font:600 14px/1.4 Consolas,monospace;text-align:right;margin:0;align-self:center}
+#facet_reflected {color:#ffbb83}
+#facet_guided {color:#79dff7}
+#facet_returned {color:#ffc695}
+
+/* Keep laptop controls on one line with a three-digit move counter.
+   Allow longer translations to wrap instead of hiding action buttons. */
+@media (min-width:1181px) and (max-width:1630px) {
+  header { gap:4px; padding-inline:8px; }
+  #quickLang:lang(en) { max-width:7em; }
+  header #expBtn { max-width:clamp(158px, 100vw - 1220px, 340px); min-width:0; }
+}
+@media (min-width:1181px) and (max-width:1366px) {
+  header #expBtn { max-width:clamp(158px, 100vw - 1070px, 280px); }
+}

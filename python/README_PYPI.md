@@ -1,6 +1,12 @@
 # OpticEZ — Interactive Optical Alignment Laboratory
 
-**Version 0.9.0, Public Preview** · MIT licence · simulation only
+Choose English, French, German, Spanish, Simplified Chinese, Japanese, Korean, Persian, Arabic or Urdu in the trainer. Translations are preliminary and await specialist review. Use English to check unfamiliar terminology.
+
+In Level 7 Guided mode, expand the fiber back-reflection panel to compare bare and coated facets with optional isolation. This illustrates optical power returning in the launch mode. It does not predict laser instability. The alignment model, scoring and completion criteria are unchanged.
+
+[Open in your browser](https://mr-amjad.github.io/OpticEZ/) or use the offline version. Visiting the hosted page contacts GitHub. Progress may differ between hosted and local copies.
+
+**Version 0.9.1, Public Preview** · MIT licence · simulation only
 
 OpticEZ is an interactive, physics-based optical alignment simulator for students, instructors and optical engineers.
 It provides thirteen optical experiments in a virtual laboratory that runs offline in a web browser.
@@ -36,7 +42,7 @@ python -m opticez
 | `pip uninstall OpticEZ` | removes the package |
 
 The package is a small launcher around one HTML file; the optics, the instruments and the scoring are inside that file and
-run in your browser, on your computer. **Without Python:** download the same file, `OpticEZ_0.9.0.html`, from the
+run in your browser, on your computer. **Without Python:** download the same file, `OpticEZ_0.9.1.html`, from the
 [releases page](https://github.com/MR-AMJAD/OpticEZ/releases) and open it.
 
 ## What you do in it
@@ -111,4 +117,4 @@ on your computer until you choose to share it. Scientific errors, bugs and ideas
 ## Licence and citation
 
 MIT licence, copyright 2026 MR-AMJAD. The page includes three.js under its own MIT licence. To cite: *MR-AMJAD, OpticEZ
-(version 0.9.0), 2026, software, https://github.com/MR-AMJAD/OpticEZ.*
+(version 0.9.1), 2026, software, https://github.com/MR-AMJAD/OpticEZ.*

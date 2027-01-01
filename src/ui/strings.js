@@ -110,7 +110,7 @@
         export: 'Export CSV', exportHelp: 'Saves a CSV file (opens in Excel) with every finished attempt: date, level, difficulty, start number, optics, score, moves, par, stars and time.',
         nothing: 'Nothing to export yet: finish a level first.', saved: n => `Saved ${plural(n, 'result', 'results')}.`,
         settingsTitle: 'Settings', sound: 'Sound when the beam is aligned and when a knob hits its end', beam: 'Draw the beam path (a teaching aid: real beams are not visible in air; never shown in the Exam)', language: 'Language',
-        languageNote: 'Changing the language reloads the page. Your results are kept.',
+        languageNote: 'Switch languages without restarting. Preview languages still contain some English.',
         keysTitle: 'Keyboard',
         keys: [['1 to 5', 'pick a knob'], ['← →', 'turn 1/100'], ['↑ ↓', 'turn 1/8'], ['Shift ← →', 'turn 1/1000'],
           ['C', 'card in or out'], ['B', 'block or unblock the beam'], ['L', 'laser low or full'], ['H', 'hint'],
@@ -282,7 +282,7 @@
         11: 'Match the beam to the cavity: walk it onto the axis with M1 and M2 together, then slide the lens rail, until TEM00 holds 90% of the most these optics allow. Hold for 10 s.',
         12: 'Make the light pass the polarising splitter: turn the λ/4 plate until the light is linear, then the λ/2 plate to put it on the transmission axis. Done when the ellipticity and the line\u2019s angle are each within 1.8° (an error that size alone would send 0.1% of the light across the axis), the plates together send at most 0.3% across it, and you hold for 10 s. The rejected port also gets the splitter\u2019s own leak, which no alignment removes.',
         13: 'Set up the double pass: rotate the AOM for the most first-order light, tilt the cat\'s eye mirror to bring the output into the circle, and move the cat\'s eye rail until the output stops walking as the RF is swept. Hold for 10 s.',
-        10: 'Clean up the beam: centre the pinhole on the focused spot and focus the lens onto it, each within 95% of the best power. Centre first while out of focus, then close in. Hold for 10 seconds.',
+        10: 'Clean up the beam: centre the pinhole on the focused spot and focus the lens onto it, with separate centring and focus tolerances each set at 95% of peak power. Combined transmission must reach at least 90% of peak. Centre first while out of focus, then close in. Hold for 10 seconds.',
         7: 'Couple the beam into the single-mode fiber: at least 90% of the best this lens and beam can give. Walk the beam with M1 and M2 while you watch the meter, then set the fiber focus. Then leave the knobs alone for 10 seconds.',
         8: 'Tilt the arm 2 mirror until less than half a fringe is left across the beam, and set the arm 2 length to the contrast peak (within 90% of the best contrast). With the short-coherence source, fringes only show within a few micrometres: search slowly. Then leave the knobs alone for 10 seconds.',
         6: 'Centre the beam on the back aperture to within 0.1 mm with M2, and tilt the objective until the coma is under λ/14 RMS: the focal spot is round and moves straight up and down the axis as you move the focus. Then leave the knobs alone for 10 seconds.'
@@ -367,7 +367,7 @@
           crystal: 'TeO\u2082 crystal', rf: 'RF input', tilt: 'Tilt screw', front: 'Front plate', mirror: 'Mirror', back: 'Fixed plate', h: 'H screw', v: 'V screw', pivot: 'Pivot ball' },
         cutaway: 'See-through housing (teaching aid)', cutawayOff: 'Not available in the Exam', magnify: 'Movement \u00d73 (teaching aid)', labels: 'Labels',
         quality: 'Picture quality', qualities: { high: 'High', medium: 'Medium', low: 'Low' }, air: 'Beam in air', airs: { teaching: 'Shown (teaching)', real: 'Hidden, as in a real lab' },
-        enlarge: 'Enlarge', smaller: 'Normal size', fullscreen: 'Fullscreen', leaveFull: 'Leave fullscreen', reset: 'Reset view', view: 'View', display: 'Display', close: 'Close-up', done: 'Done',
+        enlarge: 'Enlarge', smaller: 'Normal size', fullscreen: 'Fullscreen', leaveFull: 'Leave fullscreen', reset: 'Reset view', view: 'View', display: 'Display', close: 'Close', done: 'Done',
         magBadge: 'Movement drawn \u00d73', airBadge: 'Beam hidden in air', cutBadge: 'See-through housing',
         experiment: 'Experiment', experiments: 'Experiments', moves: 'Moves', time: 'Time', adjust: 'Adjustments', step: 'Step', laser: 'Laser', closeup: 'Close-up\u2026', parts: 'Parts',
         knobNote: 'Grouped by mount; mirror screws as seen from behind', select: 'Select a part on the bench to see its controls.', openClose: 'Close-up',
@@ -629,5 +629,14 @@
       out[k] = base && typeof base[k] === 'object' && !Array.isArray(base[k]) ? merge(base[k], over[k]) : over[k];
     return out;
   }
-  AT.language = code => AT.strings[code] && code !== 'en' ? merge(AT.strings.en, AT.strings[code]) : AT.strings.en;
+  AT.language = code => {
+    if (code === 'en' || !AT.strings[code]) return AT.strings.en;
+    const loc = merge(AT.strings.en, AT.strings[code]);
+    if (loc.turnUnit) {
+      loc.turns = x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(3) + ' ' + loc.turnUnit;
+      loc.turnBy = (name, step, direction) => [name, step, direction].join(' · ');
+    }
+    if (loc.holdLabel) loc.holding = left => loc.holdLabel + ' \u2066' + left + ' s\u2069';
+    return loc;
+  };
 })(globalThis);

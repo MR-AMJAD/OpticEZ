@@ -7,6 +7,14 @@ internal development builds, numbered before the public numbering was chosen. No
 come before 0.9.0, although their numbers look higher. The numbers for physics (3), scoring (2) and levels (2) are
 separate and did not change.
 
+## 0.9.1 - Public Preview
+
+Choose English, French, German, Spanish, Simplified Chinese, Japanese, Korean, Persian, Arabic or Urdu in the trainer. Translations are preliminary and await specialist review. Use English to check unfamiliar terminology.
+
+In Level 7 Guided mode, expand the fiber back-reflection panel to compare bare and coated facets with optional isolation. This illustrates optical power returning in the launch mode. It does not predict laser instability. The alignment model, scoring and completion criteria are unchanged.
+
+[Open in your browser](https://mr-amjad.github.io/OpticEZ/) or use the offline version. Visiting the hosted page contacts GitHub. Progress may differ between hosted and local copies.
+
 ## 0.9.0 - Public Preview, first public version
 
 The application is the internal build 1.0.0-rc.6.1 with the public version number. The engine is unchanged apart from its
@@ -315,6 +323,14 @@ Validation and release
   crash-safe test runner; 474 checks.
 * Licence notices inside the HTML; build manifest with SHA-256 and a rebuild check; new docs (model
   limitations, training and instructor guides, validation report, play-test protocol, release checklist).
+
+## 0.9.1 - Public Preview
+
+Choose English, French, German, Spanish, Simplified Chinese, Japanese, Korean, Persian, Arabic or Urdu in the trainer. Translations are preliminary and await specialist review. Use English to check unfamiliar terminology.
+
+In Level 7 Guided mode, expand the fiber back-reflection panel to compare bare and coated facets with optional isolation. This illustrates optical power returning in the launch mode. It does not predict laser instability. The alignment model, scoring and completion criteria are unchanged.
+
+[Open in your browser](https://mr-amjad.github.io/OpticEZ/) or use the offline version. Visiting the hosted page contacts GitHub. Progress may differ between hosted and local copies.
 
 ## 0.9.0 - Preview (never published)
 

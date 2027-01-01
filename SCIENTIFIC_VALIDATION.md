@@ -1,6 +1,8 @@
-# OpticEZ scientific validation (0.9.0)
+# OpticEZ scientific validation (0.9.1)
 
-> **Status of this release: OpticEZ 0.9.0, Public Preview**, the first public version.
+The core engine retains the 0.9.0 baseline documented below. The additional [Guided fiber comparison](docs/FACET_RETURN.md) was tested separately against 72 field integrals. This checks an ideal model. It does not establish laser stability or validate the translations.
+
+> **Status of this release: OpticEZ 0.9.1, Public Preview**.
 > OpticEZ is an educational optical alignment simulator. It uses documented physical models and
 > approximations, and its numerical calculations have been checked against independent references. It has not yet
 > been experimentally compared with a complete physical optical bench, and human learning effectiveness has not yet

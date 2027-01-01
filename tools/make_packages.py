@@ -18,7 +18,7 @@ import build  # noqa: E402
 import build_python  # noqa: E402
 import json  # noqa: E402
 
-PUBLIC = ["README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md",
+PUBLIC = ["tests/multilingual_preview.py", "tests/locale_exams.py", "tools/stage_pages.py", "tests/pages_local.py", "tests/language_audit.cjs", "tests/facet_reference.py", "tests/facet_ui.py", "docs/GITHUB_PAGES.md", "docs/FACET_RETURN.md", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md",
           "PRIVACY.md", "FEEDBACK.md", "SCIENTIFIC_VALIDATION.md", "MODEL_LIMITATIONS.md", "KNOWN_LIMITATIONS.md", "QUICK_START.md", "INSTRUCTOR_GUIDE.md", "RELEASE_NOTES.md",
           ".gitignore", ".gitattributes", ".github/", "pyproject.toml", "python/", "tests/install_check.py", "dist/", "src/", "tests/chrome.py", "tests/engine_node.js", "tests/expert.js",
           "tests/full_coverage.py", "tests/groups_rc2.py", "tests/groups_rc3.py", "tests/groups_rc4.py", "tests/groups_rc5.py", "tests/groups_rc6.py", "tests/groups_rc6_1.py", "tests/groups_v090.py", "tests/groups_v090_final.py", "tests/launcher_cases.py", "tests/reference/", "tests/groups_v1.py", "tests/render_state.py", "tests/run_js.py", "tests/run_tests.py",
@@ -80,7 +80,7 @@ def main(a):
     pub, rev, left = {}, {}, []
     for p in sorted(ROOT.rglob("*")):
         name = p.relative_to(ROOT).as_posix()
-        if not p.is_file() or "__pycache__" in name:
+        if not p.is_file() or "__pycache__" in name or name.startswith((".git/", "build/")):
             continue
         if on(name, PUBLIC) and not name.startswith(PRIVATE):
             pub[name] = p.read_bytes()
